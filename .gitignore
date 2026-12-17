@@ -1,0 +1,10 @@
+.env
+.env.*
+.dev.vars
+antigravity_runbook.md
+__pycache__/
+*.pyc
+.wrangler/
+node_modules/
+audio_tmp/
+.DS_Store
