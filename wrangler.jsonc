@@ -5,5 +5,11 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "read.prism-english-yin.site",
+      "custom_domain": true
+    }
+  ]
 }
