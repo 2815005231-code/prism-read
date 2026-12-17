@@ -1,0 +1,9 @@
+{
+  "name": "prism-read",
+  "main": "_worker.js",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  }
+}
