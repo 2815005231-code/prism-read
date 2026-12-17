@@ -2490,85 +2490,210 @@
       highlightSpeakingParagraph();
     }
 
-    // Contextual Word Lookup
-    const LIVE_DICT_CACHE = {};
-    function renderLiveDictBody(entry, container) {
+    // Contextual Word Lookup (Sharded ECDICT + On-demand AI)
+    const DICT_SHARDS = {};
+    const DICT_SHARD_INFLIGHT = {};
+    const DICT_PERSIST_CACHE = safeLSGet("prism_v3_dict_cache", {});
+
+    function saveDictPersistCache(key, val) {
+      DICT_PERSIST_CACHE[key] = val;
+      const keys = Object.keys(DICT_PERSIST_CACHE);
+      if (keys.length > 500) {
+        delete DICT_PERSIST_CACHE[keys[0]];
+      }
+      safeLSSet("prism_v3_dict_cache", DICT_PERSIST_CACHE);
+    }
+
+    async function loadDictShard(letter) {
+      if (!/^[a-z]$/.test(letter) || !location.protocol.startsWith("http")) return null;
+      if (DICT_SHARDS[letter]) return DICT_SHARDS[letter];
+      if (!DICT_SHARD_INFLIGHT[letter]) {
+        DICT_SHARD_INFLIGHT[letter] = fetch(`./data/dict/${letter}.json`, { cache: "force-cache" })
+          .then(r => (r && r.ok ? r.json() : null))
+          .then(data => {
+            if (data) DICT_SHARDS[letter] = data;
+            return data;
+          })
+          .catch(() => null)
+          .finally(() => {
+            delete DICT_SHARD_INFLIGHT[letter];
+          });
+      }
+      return DICT_SHARD_INFLIGHT[letter];
+    }
+
+    async function lookupInShards(wordLower) {
+      const candidates = [...new Set([
+        wordLower,
+        wordLower.replace(/(s|es|ed|ing|ly)$/, ""),
+        wordLower.replace(/ies$/, "y"),
+        wordLower.replace(/ied$/, "y"),
+        wordLower.replace(/ing$/, "e"),
+        wordLower.replace(/ed$/, "e")
+      ].filter(w => /^[a-z]+$/.test(w)))];
+
+      for (const cand of candidates) {
+        const shard = await loadDictShard(cand[0]);
+        if (!shard || !shard[cand]) continue;
+        let rec = shard[cand];
+        if (rec.r) {
+          const baseShard = await loadDictShard(rec.r[0]);
+          if (baseShard && baseShard[rec.r]) rec = baseShard[rec.r];
+        }
+        if (rec && (rec.z || rec.e)) {
+          const phon = rec.p ? (rec.p.startsWith("/") ? rec.p : `/${rec.p}/`) : "";
+          return {
+            phonetic: phon,
+            pos: rec.t || "速查词典",
+            zh: rec.z || "",
+            enDef: rec.e || "",
+            fromShard: true
+          };
+        }
+      }
+      return null;
+    }
+
+    function requestAiDict(word, sentence) {
+      return fetch("/api/dict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ word, sentence })
+      }).then(r => (r && r.ok ? r.json() : null)).catch(() => null);
+    }
+
+    function renderLiveDictBody(entry, container, wordKey) {
+      const isOnline = location.protocol.startsWith("http");
+      const aiHtml = entry.aiDetail
+        ? `<div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--border);">
+             <div style="font-size:12px;font-weight:700;color:var(--accent-ink);margin-bottom:4px;">✨ AI 语境精讲${entry.aiDetail.pos ? " · " + escapeHtml(entry.aiDetail.pos) : ""}</div>
+             <div style="font-size:14px;font-weight:700;margin-bottom:4px;">${escapeHtml(entry.aiDetail.zh || "")}</div>
+             ${entry.aiDetail.clauseHint ? `<div style="font-size:12.5px;color:var(--ink-2);">🧩 ${escapeHtml(entry.aiDetail.clauseHint)}</div>` : ""}
+           </div>`
+        : (entry.fromShard && isOnline
+          ? `<button id="wmAiExplainBtn" class="btn-ghost" style="margin-top:10px;width:100%;font-size:13px;">✨ AI 结合本句精讲</button>`
+          : "");
+
       container.innerHTML =
         `<div style="font-size:16px;font-weight:700;margin-bottom:6px;">${escapeHtml(entry.zh)}</div>` +
         `<div style="font-size:13.5px;color:var(--ink-2);margin-bottom:8px;">${escapeHtml(entry.enDef || "")}</div>` +
         (entry.clauseHint ? `<div style="font-size:12.5px;color:var(--accent-ink);background:var(--accent-soft);padding:8px 10px;border-radius:8px;margin-bottom:8px;">🧩 ${escapeHtml(entry.clauseHint)}</div>` : "") +
-        (entry.ctx ? `<div style="background:var(--surface-2);padding:10px 12px;border-radius:10px;font-size:13px;color:var(--ink-2);font-style:italic;">“${escapeHtml(entry.ctx)}”</div>` : "");
+        (entry.ctx ? `<div style="background:var(--surface-2);padding:10px 12px;border-radius:10px;font-size:13px;color:var(--ink-2);font-style:italic;">“${escapeHtml(entry.ctx)}”</div>` : "") +
+        aiHtml;
+
+      const aiBtn = document.getElementById("wmAiExplainBtn");
+      if (aiBtn) {
+        aiBtn.addEventListener("click", async () => {
+          aiBtn.disabled = true;
+          aiBtn.textContent = "⏳ 正在结合语境精讲...";
+          const live = await requestAiDict(entry.word, entry.ctx);
+          if (live && live.zh) {
+            const updated = { ...entry, aiDetail: live };
+            saveDictPersistCache(wordKey, { ...updated, ctx: "" });
+            if (state.currentModalWord && state.currentModalWord.word === entry.word) {
+              state.currentModalWord = updated;
+              renderLiveDictBody(updated, container, wordKey);
+            }
+          } else {
+            aiBtn.disabled = false;
+            aiBtn.textContent = "✨ AI 结合本句精讲（点击重试）";
+          }
+        });
+      }
     }
 
-    function lookupWord(wordLower, rawWord, contextSentence) {
-      const art = findArticle(state.activeArticleId, state.activeArticleIsByoc);
-      const fromArt = art?.vocab?.find(v => v.word.toLowerCase() === wordLower || wordLower.startsWith(v.word.toLowerCase()));
-      const fromCommon = COMMON_DICT[wordLower] || COMMON_DICT[wordLower.replace(/(s|es|ed|ing)$/, "")];
-      const cached = LIVE_DICT_CACHE[wordLower];
-      const isOnline = location.protocol.startsWith("http");
-
-      let entry;
-      if (fromArt) {
-        entry = { ...fromArt, ctx: contextSentence || fromArt.ctx };
-      } else if (fromCommon) {
-        entry = { word: rawWord || wordLower, phonetic: "", pos: fromCommon.pos, zh: fromCommon.zh, enDef: fromCommon.enDef, ctx: contextSentence || "" };
-      } else if (cached) {
-        entry = { ...cached, word: rawWord || cached.word || wordLower, ctx: contextSentence || "" };
-      } else if (isOnline) {
-        entry = {
-          word: rawWord || wordLower,
-          phonetic: "",
-          pos: "语境解析中",
-          zh: "⏳ 正在实时解析语境与句法，请稍候...",
-          enDef: "",
-          ctx: contextSentence || ""
-        };
-      } else {
-        entry = {
-          word: rawWord || wordLower,
-          phonetic: "",
-          pos: "语境生词",
-          zh: "已捕获该词及原句语境，可加入艾宾浩斯词本复习。",
-          enDef: "Captured directly from your reading context for Ebbinghaus SRS review.",
-          ctx: contextSentence || ""
-        };
-      }
-
+    function openWordModalWithEntry(entry, wordKey) {
       state.currentModalWord = entry;
       document.getElementById("wmWord").textContent = entry.word;
-      document.getElementById("wmPhon").textContent = `${entry.phonetic ? entry.phonetic + " · " : ""}${entry.pos}`;
-      renderLiveDictBody(entry, document.getElementById("wmBody"));
+      document.getElementById("wmPhon").textContent = `${entry.phonetic ? entry.phonetic + " · " : ""}${entry.pos || "语境词"}`;
+      renderLiveDictBody(entry, document.getElementById("wmBody"), wordKey);
       const exists = state.vocabList.some(v => v.word.toLowerCase() === entry.word.toLowerCase());
       document.getElementById("wmSaveBtn").textContent = exists ? "✓ 已在艾宾浩斯词本中" : "+ 加入艾宾浩斯词本";
       document.getElementById("wordModal").classList.add("open");
-      if (!fromArt && !fromCommon && !cached && isOnline) {
-        fetch("/api/dict", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ word: entry.word, sentence: entry.ctx })
-        }).then(r => r.ok ? r.json() : null).then(live => {
-          if (live && live.zh) {
-            LIVE_DICT_CACHE[wordLower] = live;
-            if (state.currentModalWord && state.currentModalWord.word === entry.word) {
-              const merged = { ...entry, ...live, word: entry.word, ctx: entry.ctx };
-              state.currentModalWord = merged;
-              document.getElementById("wmPhon").textContent = (live.phonetic ? live.phonetic + " · " : "") + (live.pos || "语境词");
-              renderLiveDictBody(merged, document.getElementById("wmBody"));
-            }
-          } else if (state.currentModalWord && state.currentModalWord.word === entry.word) {
-            const fallback = { ...entry, pos: "语境生词", zh: "暂未获取到在线释义，已捕获原句语境，可直接加入词本。" };
-            state.currentModalWord = fallback;
-            document.getElementById("wmPhon").textContent = fallback.pos;
-            renderLiveDictBody(fallback, document.getElementById("wmBody"));
-          }
-        }).catch(() => {
-          if (state.currentModalWord && state.currentModalWord.word === entry.word) {
-            const fallback = { ...entry, pos: "语境生词", zh: "暂未获取到在线释义，已捕获原句语境，可直接加入词本。" };
-            state.currentModalWord = fallback;
-            document.getElementById("wmPhon").textContent = fallback.pos;
-            renderLiveDictBody(fallback, document.getElementById("wmBody"));
-          }
-        });
+    }
+
+    async function lookupWord(wordLower, rawWord, contextSentence) {
+      const art = findArticle(state.activeArticleId, state.activeArticleIsByoc);
+      const fromArt = art?.vocab?.find(v => v.word.toLowerCase() === wordLower || wordLower.startsWith(v.word.toLowerCase()));
+      const cached = DICT_PERSIST_CACHE[wordLower];
+      const isOnline = location.protocol.startsWith("http");
+      const displayWord = rawWord || wordLower;
+      const ctx = contextSentence || "";
+
+      // 1. 当前文章 vocab
+      if (fromArt) {
+        openWordModalWithEntry({ ...fromArt, ctx: ctx || fromArt.ctx }, wordLower);
+        return;
+      }
+
+      // 2. 内存 / localStorage 持久化缓存
+      if (cached && cached.zh) {
+        openWordModalWithEntry({ ...cached, word: displayWord, ctx }, wordLower);
+        return;
+      }
+
+      // 3. 按首字母按需加载分片词典（先同步检查已加载分片，0.01s 秒弹）
+      const initLetter = /^[a-z]/.test(wordLower) ? wordLower[0] : "";
+      if (initLetter && DICT_SHARDS[initLetter]) {
+        const hit = await lookupInShards(wordLower);
+        if (hit) {
+          const entry = { ...hit, word: displayWord, ctx };
+          saveDictPersistCache(wordLower, { ...hit });
+          openWordModalWithEntry(entry, wordLower);
+          return;
+        }
+      }
+
+      // 首次加载分片或回退到内置基础词典 / 在线 AI
+      const fromCommon = COMMON_DICT[wordLower] || COMMON_DICT[wordLower.replace(/(s|es|ed|ing)$/, "")];
+      if (!isOnline) {
+        const entry = fromCommon
+          ? { word: displayWord, phonetic: "", pos: fromCommon.pos, zh: fromCommon.zh, enDef: fromCommon.enDef, ctx }
+          : { word: displayWord, phonetic: "", pos: "语境生词", zh: "已捕获该词及原句语境，可加入艾宾浩斯词本复习。", enDef: "Captured directly from your reading context for Ebbinghaus SRS review.", ctx };
+        openWordModalWithEntry(entry, wordLower);
+        return;
+      }
+
+      openWordModalWithEntry({
+        word: displayWord,
+        phonetic: "",
+        pos: "速查中",
+        zh: "⏳ 正在检索词典...",
+        enDef: "",
+        ctx
+      }, wordLower);
+
+      const shardHit = await lookupInShards(wordLower);
+      if (shardHit) {
+        const entry = { ...shardHit, word: displayWord, ctx };
+        saveDictPersistCache(wordLower, { ...shardHit });
+        if (state.currentModalWord && state.currentModalWord.word === displayWord) {
+          openWordModalWithEntry(entry, wordLower);
+        }
+        return;
+      }
+
+      if (fromCommon) {
+        const entry = { word: displayWord, phonetic: "", pos: fromCommon.pos, zh: fromCommon.zh, enDef: fromCommon.enDef, ctx, fromShard: true };
+        if (state.currentModalWord && state.currentModalWord.word === displayWord) {
+          openWordModalWithEntry(entry, wordLower);
+        }
+        return;
+      }
+
+      // 4. 分片词典完全未命中，自动触发 /api/dict
+      if (state.currentModalWord && state.currentModalWord.word === displayWord) {
+        document.getElementById("wmPhon").textContent = "语境解析中";
+        document.getElementById("wmBody").firstElementChild.textContent = "⏳ 正在实时解析语境与句法，请稍候...";
+      }
+      const live = await requestAiDict(displayWord, ctx);
+      if (live && live.zh) {
+        saveDictPersistCache(wordLower, live);
+        if (state.currentModalWord && state.currentModalWord.word === displayWord) {
+          openWordModalWithEntry({ ...live, word: displayWord, ctx }, wordLower);
+        }
+      } else if (state.currentModalWord && state.currentModalWord.word === displayWord) {
+        openWordModalWithEntry({ word: displayWord, phonetic: "", pos: "语境生词", zh: "暂未获取到在线释义，已捕获原句语境，可直接加入词本。", enDef: "", ctx }, wordLower);
       }
     }
 

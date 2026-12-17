@@ -1,6 +1,7 @@
 .env
 .env.*
 .dev.vars
+.cache_dict/
 antigravity_runbook.md
 __pycache__/
 *.pyc
