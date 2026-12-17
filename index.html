@@ -2452,22 +2452,44 @@
     }
 
     // Contextual Word Lookup
+    const LIVE_DICT_CACHE = {};
+    function renderLiveDictBody(entry, container) {
+      container.innerHTML =
+        `<div style="font-size:16px;font-weight:700;margin-bottom:6px;">${escapeHtml(entry.zh)}</div>` +
+        `<div style="font-size:13.5px;color:var(--ink-2);margin-bottom:8px;">${escapeHtml(entry.enDef || "")}</div>` +
+        (entry.clauseHint ? `<div style="font-size:12.5px;color:var(--accent-ink);background:var(--accent-soft);padding:8px 10px;border-radius:8px;margin-bottom:8px;">🧩 ${escapeHtml(entry.clauseHint)}</div>` : "") +
+        (entry.ctx ? `<div style="background:var(--surface-2);padding:10px 12px;border-radius:10px;font-size:13px;color:var(--ink-2);font-style:italic;">“${escapeHtml(entry.ctx)}”</div>` : "");
+    }
+
     function lookupWord(wordLower, rawWord, contextSentence) {
       const art = findArticle(state.activeArticleId, state.activeArticleIsByoc);
       const fromArt = art?.vocab?.find(v => v.word.toLowerCase() === wordLower || wordLower.startsWith(v.word.toLowerCase()));
       const fromCommon = COMMON_DICT[wordLower] || COMMON_DICT[wordLower.replace(/(s|es|ed|ing)$/, "")];
+      const cached = LIVE_DICT_CACHE[wordLower];
+      const isOnline = location.protocol.startsWith("http");
 
       let entry;
       if (fromArt) {
         entry = { ...fromArt, ctx: contextSentence || fromArt.ctx };
       } else if (fromCommon) {
         entry = { word: rawWord || wordLower, phonetic: "", pos: fromCommon.pos, zh: fromCommon.zh, enDef: fromCommon.enDef, ctx: contextSentence || "" };
+      } else if (cached) {
+        entry = { ...cached, word: rawWord || cached.word || wordLower, ctx: contextSentence || "" };
+      } else if (isOnline) {
+        entry = {
+          word: rawWord || wordLower,
+          phonetic: "",
+          pos: "语境解析中",
+          zh: "⏳ 正在实时解析语境与句法，请稍候...",
+          enDef: "",
+          ctx: contextSentence || ""
+        };
       } else {
         entry = {
           word: rawWord || wordLower,
           phonetic: "",
           pos: "语境生词",
-          zh: "已捕获该词及原句语境；配置国产大模型接口（智谱 GLM / DeepSeek / 通义千问）后将实时返回精准语境释义。",
+          zh: "已捕获该词及原句语境，可加入艾宾浩斯词本复习。",
           enDef: "Captured directly from your reading context for Ebbinghaus SRS review.",
           ctx: contextSentence || ""
         };
@@ -2476,15 +2498,39 @@
       state.currentModalWord = entry;
       document.getElementById("wmWord").textContent = entry.word;
       document.getElementById("wmPhon").textContent = `${entry.phonetic ? entry.phonetic + " · " : ""}${entry.pos}`;
-      document.getElementById("wmBody").innerHTML = `
-        <div style="font-size:16px;font-weight:700;margin-bottom:6px;">${escapeHtml(entry.zh)}</div>
-        <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:10px;">${escapeHtml(entry.enDef)}</div>
-        ${entry.ctx ? `<div style="background:var(--surface-2);padding:10px 12px;border-radius:10px;font-size:13px;color:var(--ink-2);font-style:italic;">“${escapeHtml(entry.ctx)}”</div>` : ""}
-      `;
+      renderLiveDictBody(entry, document.getElementById("wmBody"));
       const exists = state.vocabList.some(v => v.word.toLowerCase() === entry.word.toLowerCase());
       document.getElementById("wmSaveBtn").textContent = exists ? "✓ 已在艾宾浩斯词本中" : "+ 加入艾宾浩斯词本";
       document.getElementById("wordModal").classList.add("open");
-      if (!fromArt && !fromCommon && location.protocol.startsWith("http")) { fetch("/api/dict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ word: entry.word, sentence: entry.ctx }) }).then(r => r.ok ? r.json() : null).then(live => { if (live && live.zh && state.currentModalWord && state.currentModalWord.word === entry.word) { state.currentModalWord = { ...entry, ...live, ctx: entry.ctx }; document.getElementById("wmPhon").textContent = (live.phonetic ? live.phonetic + " · " : "") + (live.pos || "语境词"); document.getElementById("wmBody").innerHTML =  "<div style=\"font-size:16px;font-weight:700;margin-bottom:6px;\">" + escapeHtml(live.zh) + "</div>" + "<div style=\"font-size:13.5px;color:var(--ink-2);margin-bottom:8px;\">" + escapeHtml(live.enDef || "") + "</div>" + (live.clauseHint ? "<div style=\"font-size:12.5px;color:var(--accent-ink);background:var(--accent-soft);padding:8px 10px;border-radius:8px;margin-bottom:8px;\">🧩 " + escapeHtml(live.clauseHint) + "</div>" : "") + (entry.ctx ? "<div style=\"background:var(--surface-2);padding:10px 12px;border-radius:10px;font-size:13px;color:var(--ink-2);font-style:italic;\">“" + escapeHtml(entry.ctx) + "”</div>" : ""); } }).catch(() => {}); }
+      if (!fromArt && !fromCommon && !cached && isOnline) {
+        fetch("/api/dict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ word: entry.word, sentence: entry.ctx })
+        }).then(r => r.ok ? r.json() : null).then(live => {
+          if (live && live.zh) {
+            LIVE_DICT_CACHE[wordLower] = live;
+            if (state.currentModalWord && state.currentModalWord.word === entry.word) {
+              const merged = { ...entry, ...live, word: entry.word, ctx: entry.ctx };
+              state.currentModalWord = merged;
+              document.getElementById("wmPhon").textContent = (live.phonetic ? live.phonetic + " · " : "") + (live.pos || "语境词");
+              renderLiveDictBody(merged, document.getElementById("wmBody"));
+            }
+          } else if (state.currentModalWord && state.currentModalWord.word === entry.word) {
+            const fallback = { ...entry, pos: "语境生词", zh: "暂未获取到在线释义，已捕获原句语境，可直接加入词本。" };
+            state.currentModalWord = fallback;
+            document.getElementById("wmPhon").textContent = fallback.pos;
+            renderLiveDictBody(fallback, document.getElementById("wmBody"));
+          }
+        }).catch(() => {
+          if (state.currentModalWord && state.currentModalWord.word === entry.word) {
+            const fallback = { ...entry, pos: "语境生词", zh: "暂未获取到在线释义，已捕获原句语境，可直接加入词本。" };
+            state.currentModalWord = fallback;
+            document.getElementById("wmPhon").textContent = fallback.pos;
+            renderLiveDictBody(fallback, document.getElementById("wmBody"));
+          }
+        });
+      }
     }
 
     // BYOC Private Shelf

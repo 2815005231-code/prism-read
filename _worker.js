@@ -36,7 +36,7 @@ export default {
         }
 
         const prompt = `你是专业英语学习助教。针对语境句中的目标词 "${cleanWord}"，仅返回纯 JSON（不要 Markdown 代码块）：
-{"word":"${cleanWord}","phonetic":"美式音标","pos":"词性缩写","zh":"结合当前语境的最贴切中文释义（15字以内）","enDef":"简明英文解释（15词以内）","clauseHint":"一句话点破该词所在句子的核心语法/搭配亮点（35字以内）"}
+{"word":"${cleanWord}","phonetic":"美式音标","pos":"词性缩写","zh":"结合当前语境的最贴切简体中文释义（15字以内）","enDef":"简明英文解释（15词以内）","clauseHint":"必须使用简体中文，一句话点破该词所在句子的核心语法/搭配亮点（35字以内）"}
 语境句：${cleanSent}`;
 
         const resp = await fetch(`${baseUrl}/chat/completions`, {
