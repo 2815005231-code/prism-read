@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prism Read v3.0 · 棱镜严选 — 精选外刊 · 开源英文书 · 睡前听书舱</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E" />
+  <title>Prism Read v4.0 · 光学版 — 精选外刊 · 开源英文书 · 睡前听书舱</title>
+  <link rel="icon" type="image/jpeg" href="./prism-icon.jpg">
   <style>
     :root {
       --bg: #f6f4ee;
@@ -1191,6 +1191,344 @@
       border-color: rgba(96, 165, 250, 0.55);
     }
 
+    /* === v4.0 Optical Concrete & Caustic Glass Theme === */
+    :root {
+      --bg: #e7e5e0;
+      --surface: rgba(252, 251, 248, 0.68);
+      --surface-2: rgba(240, 238, 232, 0.62);
+      --surface-hover: rgba(232, 229, 222, 0.78);
+      --ink: #1b2028;
+      --ink-2: #4a525e;
+      --ink-3: #6c7482;
+      --border: rgba(29, 34, 43, 0.10);
+      --glass-bg: rgba(252, 251, 248, 0.66);
+      --glass-bg-strong: rgba(250, 249, 245, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.56);
+      --glass-outline: rgba(29, 34, 43, 0.085);
+      --glass-edge: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 12px 34px -12px rgba(24, 29, 38, 0.12), 0 2px 8px rgba(24, 29, 38, 0.04);
+      --glass-shadow-hover: 0 20px 44px -14px rgba(24, 29, 38, 0.18), 0 4px 12px rgba(24, 29, 38, 0.06);
+      --btn-primary-bg: #1d222b;
+      --btn-primary-fg: #f7f6f2;
+      --grid-line: rgba(29, 34, 43, 0.042);
+      --noise-opacity: 0.028;
+    }
+
+    body.night {
+      --bg: #0c0e12;
+      --surface: rgba(20, 24, 32, 0.68);
+      --surface-2: rgba(28, 33, 44, 0.62);
+      --surface-hover: rgba(36, 43, 56, 0.78);
+      --ink: #eceae4;
+      --ink-2: #b4bcc8;
+      --ink-3: #7f8a9c;
+      --border: rgba(236, 234, 228, 0.10);
+      --glass-bg: rgba(18, 22, 30, 0.66);
+      --glass-bg-strong: rgba(15, 18, 24, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-outline: rgba(0, 0, 0, 0.42);
+      --glass-edge: rgba(255, 255, 255, 0.22);
+      --glass-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.52), 0 2px 10px rgba(0, 0, 0, 0.28);
+      --glass-shadow-hover: 0 24px 52px -16px rgba(0, 0, 0, 0.66), 0 4px 14px rgba(0, 0, 0, 0.34);
+      --btn-primary-bg: #eceae4;
+      --btn-primary-fg: #12151c;
+      --grid-line: rgba(236, 234, 228, 0.036);
+      --noise-opacity: 0.032;
+    }
+
+    body {
+      position: relative;
+      overflow-x: clip;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 240px 240px, 240px 240px, 180px 180px;
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -25%;
+      z-index: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      background:
+        linear-gradient(118deg,
+          transparent 24%,
+          rgba(255, 255, 255, 0.44) 37%,
+          rgba(165, 232, 245, 0.14) 41%,
+          rgba(255, 232, 185, 0.13) 45%,
+          rgba(218, 204, 248, 0.10) 49%,
+          transparent 62%),
+        radial-gradient(ellipse 46% 34% at 18% 12%, rgba(255, 255, 255, 0.50), transparent 72%),
+        radial-gradient(ellipse 42% 32% at 84% 8%, rgba(226, 214, 196, 0.28), transparent 70%);
+      opacity: 0.78;
+    }
+
+    body.night::before {
+      background:
+        linear-gradient(122deg,
+          transparent 26%,
+          rgba(210, 224, 246, 0.085) 39%,
+          rgba(125, 211, 252, 0.055) 43%,
+          rgba(196, 181, 253, 0.050) 48%,
+          transparent 62%),
+        radial-gradient(ellipse 44% 34% at 22% 10%, rgba(186, 208, 240, 0.10), transparent 72%),
+        radial-gradient(ellipse 38% 30% at 80% 14%, rgba(167, 139, 250, 0.075), transparent 72%);
+      opacity: 0.72;
+    }
+
+    @keyframes opticalBeamBreath {
+      0% { transform: translate3d(-2%, -1.5%, 0) scale(1); opacity: 0.68; }
+      50% { transform: translate3d(2.5%, 1.5%, 0) scale(1.04); opacity: 0.9; }
+      100% { transform: translate3d(-1%, 2%, 0) scale(1.01); opacity: 0.74; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body::before {
+        animation: opticalBeamBreath 22s ease-in-out infinite alternate;
+      }
+    }
+
+    main.container,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* High-transmittance frosted optical glass containers */
+    .topbar,
+    .hero,
+    .card,
+    .reader-shell,
+    .panel,
+    .audio-dock,
+    .modal-box {
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        0 0 0 1px var(--glass-outline),
+        var(--glass-shadow);
+    }
+
+    .topbar {
+      background: var(--glass-bg-strong);
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: 1px solid var(--glass-outline);
+      box-shadow: inset 0 -1px 0 var(--glass-edge), 0 8px 26px -14px rgba(18, 22, 30, 0.14);
+    }
+
+    .hero,
+    .card,
+    .reader-shell,
+    .panel {
+      background: var(--glass-bg);
+    }
+
+    .audio-dock,
+    .modal-box {
+      background: var(--glass-bg-strong);
+    }
+
+    .card.is-book {
+      border-left: 4px solid var(--book-spine, #1d4ed8);
+      background: linear-gradient(135deg, var(--glass-bg) 0%, color-mix(in srgb, var(--book-spine, #1d4ed8) 6%, var(--glass-bg)) 100%);
+    }
+
+    /* Real brand logo image framing */
+    .brand-logo {
+      overflow: hidden;
+      padding: 0;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-edge), 0 4px 12px rgba(18, 22, 30, 0.16);
+    }
+
+    .hero-brand-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex: 1 1 480px;
+      min-width: 0;
+    }
+
+    .hero-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-prism-art {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      flex: 0 0 104px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        0 10px 24px -10px rgba(18, 22, 30, 0.24),
+        0 0 0 1px var(--glass-outline);
+    }
+
+    .hero-prism-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 40%, transparent 65%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    @media (max-width: 560px) {
+      .hero-brand-wrap { gap: 14px; }
+      .hero-prism-art { width: 76px; height: 76px; flex-basis: 76px; border-radius: 17px; }
+    }
+
+    /* Graphite black / ivory inverted primary actions */
+    .btn-primary,
+    .play-circle {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: 1px solid color-mix(in srgb, var(--btn-primary-bg) 82%, rgba(255, 255, 255, 0.22));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 16px -8px rgba(18, 22, 30, 0.36);
+      transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover,
+    .play-circle:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    body.night .btn-primary,
+    body.night .play-circle {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 6px 18px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Pointer-tracked specular highlight & restrained caustic dispersion */
+    .hero,
+    .card {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 18%;
+      --optic-o: 0;
+    }
+
+    .hero > *,
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero::before,
+    .card::before,
+    .hero::after,
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--optic-o);
+      transition: opacity 0.28s ease;
+    }
+
+    .hero::before,
+    .card::before {
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.08) 38%, transparent 68%);
+    }
+
+    .hero::after,
+    .card::after {
+      background:
+        radial-gradient(240px circle at calc(var(--mx) - 24px) calc(var(--my) - 12px), rgba(103, 232, 249, 0.14), transparent 64%),
+        radial-gradient(200px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 62%),
+        radial-gradient(240px circle at calc(var(--mx) + 22px) calc(var(--my) + 12px), rgba(251, 191, 36, 0.12), transparent 66%),
+        radial-gradient(260px circle at calc(var(--mx) + 8px) calc(var(--my) - 20px), rgba(196, 181, 253, 0.12), transparent 68%);
+    }
+
+    body.night .hero::before,
+    body.night .card::before {
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025) 40%, transparent 70%);
+    }
+
+    body.night .hero::after,
+    body.night .card::after {
+      background:
+        radial-gradient(240px circle at calc(var(--mx) - 24px) calc(var(--my) - 12px), rgba(56, 189, 248, 0.12), transparent 64%),
+        radial-gradient(200px circle at var(--mx) var(--my), rgba(236, 234, 228, 0.08), transparent 62%),
+        radial-gradient(240px circle at calc(var(--mx) + 22px) calc(var(--my) + 12px), rgba(251, 191, 36, 0.09), transparent 66%),
+        radial-gradient(260px circle at calc(var(--mx) + 8px) calc(var(--my) - 20px), rgba(196, 181, 253, 0.11), transparent 68%);
+    }
+
+    .card:hover {
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        0 0 0 1px var(--glass-outline),
+        var(--glass-shadow-hover);
+      border-color: color-mix(in srgb, var(--glass-border) 88%, var(--accent) 12%);
+    }
+
+    /* Slender refractive spectrum reading progress line */
+    .progress-rail {
+      height: 2px;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.92), rgba(255, 255, 255, 0.96), rgba(245, 190, 92, 0.92), rgba(196, 181, 253, 0.92));
+      box-shadow: 0 0 8px rgba(148, 210, 248, 0.45);
+    }
+
+    /* Staggered soft-focus card entrance (38ms steps) */
+    @keyframes opticalSettle {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.992);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .card.optical-enter {
+        animation: opticalSettle 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger-i, 0) * 38ms) both;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      .card.optical-enter {
+        animation: none;
+      }
+      .card {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+      .hero::before,
+      .hero::after,
+      .card::before,
+      .card::after {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1199,9 +1537,9 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand" id="brandHome">
-        <div class="brand-logo">P</div>
+        <div class="brand-logo"><img src="./prism-icon.jpg" alt="Prism 棱镜英语" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
         <div>
-          <div class="brand-title">Prism Read · 棱镜严选 <span style="font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:1px 6px;border-radius:6px;margin-left:3px;">v3.0</span></div>
+          <div class="brand-title">Prism Read · 棱镜严选 <span style="font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:1px 6px;border-radius:6px;margin-left:3px;">v4.0 · 光学版</span></div>
           <div class="brand-sub">精选外刊 · 开源英文书 · 睡前助眠听书舱</div>
         </div>
       </div>
@@ -1224,9 +1562,14 @@
     <section id="viewFeed">
       <div class="hero">
         <div class="hero-top">
-          <div>
-            <h1>外刊精选、深度专栏与开源英文书，双版本随心精读听书</h1>
-            <p>涵盖 9 大垂直学科，收录精选外刊长文、深度专栏与公有领域开源经典英文书籍；全程由国产大模型辅助双语整理，支持精简速读、完整原版对照、点词收藏与定时睡前助眠听书。</p>
+          <div class="hero-brand-wrap">
+            <div class="hero-prism-art">
+              <img src="./prism-logo.jpg" alt="PRISM 棱镜英语" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>
+            <div class="hero-copy">
+              <h1>外刊精选、深度专栏与开源英文书，双版本随心精读听书</h1>
+              <p>涵盖 9 大垂直学科，收录精选外刊长文、深度专栏与公有领域开源经典英文书籍；全程由国产大模型辅助双语整理，支持精简速读、完整原版对照、点词收藏与定时睡前助眠听书。</p>
+            </div>
           </div>
           <div class="hero-stats">
             <div class="stat-box">
@@ -3363,6 +3706,74 @@
     }
 
     init();
+
+    function initOpticalEffects() {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let activeSurface = null;
+      let rafId = 0;
+      let pendingEvent = null;
+
+      function clearSurface() {
+        if (activeSurface) {
+          activeSurface.style.setProperty("--optic-o", "0");
+          activeSurface = null;
+        }
+      }
+
+      if (!reduceMotion) {
+        document.addEventListener("pointermove", (e) => {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          pendingEvent = e;
+          if (rafId) return;
+          rafId = window.requestAnimationFrame(() => {
+            rafId = 0;
+            const ev = pendingEvent;
+            if (!ev) return;
+            const target = ev.target && ev.target.closest ? ev.target.closest(".hero, .card") : null;
+            if (activeSurface && activeSurface !== target) {
+              activeSurface.style.setProperty("--optic-o", "0");
+            }
+            if (!target) {
+              activeSurface = null;
+              return;
+            }
+            const rect = target.getBoundingClientRect();
+            const mx = ((ev.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+            const my = ((ev.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+            target.style.setProperty("--mx", `${mx.toFixed(1)}%`);
+            target.style.setProperty("--my", `${my.toFixed(1)}%`);
+            target.style.setProperty("--optic-o", "1");
+            activeSurface = target;
+          });
+        }, { passive: true });
+
+        document.addEventListener("pointerleave", clearSurface);
+        window.addEventListener("blur", clearSurface);
+      }
+
+      function staggerCards(container) {
+        if (!container || reduceMotion) return;
+        const cards = container.querySelectorAll(".card");
+        cards.forEach((card, idx) => {
+          card.style.setProperty("--stagger-i", String(Math.min(idx, 12)));
+          card.classList.remove("optical-enter");
+          void card.offsetWidth;
+          card.classList.add("optical-enter");
+        });
+      }
+
+      ["cardsGrid", "shelfGrid"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        staggerCards(el);
+        if (window.MutationObserver) {
+          const observer = new MutationObserver(() => staggerCards(el));
+          observer.observe(el, { childList: true });
+        }
+      });
+    }
+
+    initOpticalEffects();
   </script>
 </body>
 </html>
