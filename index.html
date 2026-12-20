@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prism Read v4.0 · 光学版 — 精选外刊 · 开源英文书 · 睡前听书舱</title>
+  <title>PRISM | 棱镜严选 — 精选外刊 · 开源英文书 · 睡前听书舱</title>
   <link rel="icon" type="image/jpeg" href="./prism-icon.jpg">
   <style>
     :root {
@@ -1191,106 +1191,119 @@
       border-color: rgba(96, 165, 250, 0.55);
     }
 
-    /* === v4.0 Optical Concrete & Caustic Glass Theme === */
+    /* === Museum-Grade Frameless Optical Glass Gallery Edition === */
     :root {
+      --font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
       --bg: #e7e5e0;
-      --surface: rgba(252, 251, 248, 0.68);
-      --surface-2: rgba(240, 238, 232, 0.62);
-      --surface-hover: rgba(232, 229, 222, 0.78);
+      --surface: rgba(255, 255, 255, 0.34);
+      --surface-2: rgba(255, 255, 255, 0.28);
+      --surface-hover: rgba(255, 255, 255, 0.46);
       --ink: #1b2028;
-      --ink-2: #4a525e;
-      --ink-3: #6c7482;
+      --ink-2: #434b57;
+      --ink-3: #66707e;
       --border: rgba(29, 34, 43, 0.10);
-      --glass-bg: rgba(252, 251, 248, 0.66);
-      --glass-bg-strong: rgba(250, 249, 245, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.56);
-      --glass-outline: rgba(29, 34, 43, 0.085);
-      --glass-edge: rgba(255, 255, 255, 0.85);
-      --glass-shadow: 0 12px 34px -12px rgba(24, 29, 38, 0.12), 0 2px 8px rgba(24, 29, 38, 0.04);
-      --glass-shadow-hover: 0 20px 44px -14px rgba(24, 29, 38, 0.18), 0 4px 12px rgba(24, 29, 38, 0.06);
+      --glass-bg: rgba(255, 255, 255, 0.30);
+      --glass-hero-bg: rgba(255, 255, 255, 0.24);
+      --glass-bar-bg: rgba(246, 245, 241, 0.56);
+      --glass-reader-bg: rgba(248, 247, 243, 0.78);
+      --glass-modal-bg: rgba(250, 249, 245, 0.86);
+      --glass-edge-hi: rgba(255, 255, 255, 0.78);
+      --glass-edge-hi-l: rgba(255, 255, 255, 0.60);
+      --glass-edge-lo: rgba(29, 34, 43, 0.14);
+      --glass-edge-lo-r: rgba(29, 34, 43, 0.10);
+      --glass-inset-hi: rgba(255, 255, 255, 0.50);
+      --glass-inset-lo: rgba(29, 34, 43, 0.05);
+      --glass-shadow: 0 14px 36px -14px rgba(18, 24, 34, 0.14), 0 2px 8px rgba(18, 24, 34, 0.04);
+      --glass-shadow-hover: 0 22px 46px -16px rgba(18, 24, 34, 0.20), 0 4px 12px rgba(18, 24, 34, 0.06);
       --btn-primary-bg: #1d222b;
       --btn-primary-fg: #f7f6f2;
-      --grid-line: rgba(29, 34, 43, 0.042);
-      --noise-opacity: 0.028;
     }
 
     body.night {
       --bg: #0c0e12;
-      --surface: rgba(20, 24, 32, 0.68);
-      --surface-2: rgba(28, 33, 44, 0.62);
-      --surface-hover: rgba(36, 43, 56, 0.78);
+      --surface: rgba(16, 19, 26, 0.54);
+      --surface-2: rgba(22, 26, 36, 0.52);
+      --surface-hover: rgba(30, 36, 48, 0.68);
       --ink: #eceae4;
-      --ink-2: #b4bcc8;
-      --ink-3: #7f8a9c;
+      --ink-2: #b8c0cc;
+      --ink-3: #838ea0;
       --border: rgba(236, 234, 228, 0.10);
-      --glass-bg: rgba(18, 22, 30, 0.66);
-      --glass-bg-strong: rgba(15, 18, 24, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.12);
-      --glass-outline: rgba(0, 0, 0, 0.42);
-      --glass-edge: rgba(255, 255, 255, 0.22);
-      --glass-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.52), 0 2px 10px rgba(0, 0, 0, 0.28);
-      --glass-shadow-hover: 0 24px 52px -16px rgba(0, 0, 0, 0.66), 0 4px 14px rgba(0, 0, 0, 0.34);
+      --glass-bg: rgba(16, 18, 24, 0.48);
+      --glass-hero-bg: rgba(16, 18, 24, 0.46);
+      --glass-bar-bg: rgba(13, 16, 22, 0.66);
+      --glass-reader-bg: rgba(14, 17, 23, 0.84);
+      --glass-modal-bg: rgba(16, 20, 28, 0.88);
+      --glass-edge-hi: rgba(255, 255, 255, 0.22);
+      --glass-edge-hi-l: rgba(255, 255, 255, 0.15);
+      --glass-edge-lo: rgba(0, 0, 0, 0.56);
+      --glass-edge-lo-r: rgba(0, 0, 0, 0.44);
+      --glass-inset-hi: rgba(255, 255, 255, 0.11);
+      --glass-inset-lo: rgba(0, 0, 0, 0.36);
+      --glass-shadow: 0 18px 42px -16px rgba(0, 0, 0, 0.56), 0 2px 10px rgba(0, 0, 0, 0.30);
+      --glass-shadow-hover: 0 26px 54px -18px rgba(0, 0, 0, 0.68), 0 4px 14px rgba(0, 0, 0, 0.36);
       --btn-primary-bg: #eceae4;
       --btn-primary-fg: #12151c;
-      --grid-line: rgba(236, 234, 228, 0.036);
-      --noise-opacity: 0.032;
     }
 
     body {
       position: relative;
       overflow-x: clip;
       background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-      background-size: 240px 240px, 240px 240px, 180px 180px;
-      background-attachment: fixed;
+      background-image: none;
     }
 
-    body::before {
-      content: "";
+    /* Full-bleed optical gallery stage */
+    .gallery-stage {
       position: fixed;
-      inset: -25%;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
-      will-change: transform, opacity;
-      background:
-        linear-gradient(118deg,
-          transparent 24%,
-          rgba(255, 255, 255, 0.44) 37%,
-          rgba(165, 232, 245, 0.14) 41%,
-          rgba(255, 232, 185, 0.13) 45%,
-          rgba(218, 204, 248, 0.10) 49%,
-          transparent 62%),
-        radial-gradient(ellipse 46% 34% at 18% 12%, rgba(255, 255, 255, 0.50), transparent 72%),
-        radial-gradient(ellipse 42% 32% at 84% 8%, rgba(226, 214, 196, 0.28), transparent 70%);
-      opacity: 0.78;
+      overflow: hidden;
     }
 
-    body.night::before {
+    .gallery-bg {
+      position: absolute;
+      inset: -18px;
+      background: var(--bg) url("./prism-hero-bg.jpg") right center / cover no-repeat;
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.03);
+      will-change: transform;
+      transition: filter 0.35s ease;
+    }
+
+    body.night .gallery-bg {
+      filter: brightness(0.34) contrast(1.18) saturate(0.85);
+    }
+
+    .gallery-veil {
+      position: absolute;
+      inset: 0;
       background:
-        linear-gradient(122deg,
-          transparent 26%,
-          rgba(210, 224, 246, 0.085) 39%,
-          rgba(125, 211, 252, 0.055) 43%,
-          rgba(196, 181, 253, 0.050) 48%,
-          transparent 62%),
-        radial-gradient(ellipse 44% 34% at 22% 10%, rgba(186, 208, 240, 0.10), transparent 72%),
-        radial-gradient(ellipse 38% 30% at 80% 14%, rgba(167, 139, 250, 0.075), transparent 72%);
+        linear-gradient(96deg,
+          rgba(235, 233, 228, 0.88) 0%,
+          rgba(235, 233, 228, 0.68) 38%,
+          rgba(235, 233, 228, 0.30) 68%,
+          rgba(235, 233, 228, 0.14) 100%),
+        linear-gradient(180deg, rgba(245, 243, 239, 0.24) 0%, transparent 28%, rgba(231, 229, 224, 0.36) 100%);
+    }
+
+    body.night .gallery-veil {
+      background:
+        linear-gradient(96deg,
+          rgba(10, 12, 16, 0.88) 0%,
+          rgba(10, 12, 16, 0.68) 40%,
+          rgba(10, 12, 16, 0.36) 72%,
+          rgba(10, 12, 16, 0.20) 100%),
+        linear-gradient(180deg, rgba(12, 14, 18, 0.30) 0%, transparent 32%, rgba(12, 14, 18, 0.56) 100%);
+    }
+
+    #causticCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
       opacity: 0.72;
-    }
-
-    @keyframes opticalBeamBreath {
-      0% { transform: translate3d(-2%, -1.5%, 0) scale(1); opacity: 0.68; }
-      50% { transform: translate3d(2.5%, 1.5%, 0) scale(1.04); opacity: 0.9; }
-      100% { transform: translate3d(-1%, 2%, 0) scale(1.01); opacity: 0.74; }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      body::before {
-        animation: opticalBeamBreath 22s ease-in-out infinite alternate;
-      }
+      mix-blend-mode: screen;
     }
 
     main.container,
@@ -1299,7 +1312,7 @@
       z-index: 1;
     }
 
-    /* High-transmittance frosted optical glass containers */
+    /* Architectural beveled crystal glass surfaces */
     .topbar,
     .hero,
     .card,
@@ -1309,89 +1322,167 @@
     .modal-box {
       backdrop-filter: blur(22px) saturate(135%);
       -webkit-backdrop-filter: blur(22px) saturate(135%);
-      border: 1px solid var(--glass-border);
+      border-top: 1px solid var(--glass-edge-hi);
+      border-left: 1px solid var(--glass-edge-hi-l);
+      border-right: 1px solid var(--glass-edge-lo-r);
+      border-bottom: 1px solid var(--glass-edge-lo);
       box-shadow:
-        inset 0 1px 0 var(--glass-edge),
-        0 0 0 1px var(--glass-outline),
+        inset 1px 1px 0 var(--glass-inset-hi),
+        inset -1px -1px 0 var(--glass-inset-lo),
         var(--glass-shadow);
     }
 
     .topbar {
-      background: var(--glass-bg-strong);
+      background: var(--glass-bar-bg);
       border-top: none;
       border-left: none;
       border-right: none;
-      border-bottom: 1px solid var(--glass-outline);
-      box-shadow: inset 0 -1px 0 var(--glass-edge), 0 8px 26px -14px rgba(18, 22, 30, 0.14);
+      border-bottom: 1px solid var(--glass-edge-lo);
+      box-shadow: inset 0 -1px 0 var(--glass-edge-hi), 0 8px 24px -14px rgba(15, 20, 28, 0.14);
     }
 
-    .hero,
-    .card,
-    .reader-shell,
+    .hero {
+      background: var(--glass-hero-bg);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
+      border-radius: 12px;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      border-radius: 8px;
+    }
+
     .panel {
       background: var(--glass-bg);
+      border-radius: 10px;
     }
 
-    .audio-dock,
+    .audio-dock {
+      background: var(--glass-bar-bg);
+      border-radius: 12px;
+    }
+
     .modal-box {
-      background: var(--glass-bg-strong);
+      background: var(--glass-modal-bg);
+      border-radius: 10px;
+    }
+
+    .reader-shell {
+      background: var(--glass-reader-bg);
+      backdrop-filter: blur(26px) saturate(125%);
+      -webkit-backdrop-filter: blur(26px) saturate(125%);
+      border-radius: 12px;
     }
 
     .card.is-book {
-      border-left: 4px solid var(--book-spine, #1d4ed8);
+      border-left: 3px solid var(--book-spine, #1d4ed8);
       background: linear-gradient(135deg, var(--glass-bg) 0%, color-mix(in srgb, var(--book-spine, #1d4ed8) 6%, var(--glass-bg)) 100%);
     }
 
-    /* Real brand logo image framing */
+    /* Compact architectural brand mark & wide-tracked masthead */
     .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
       overflow: hidden;
       padding: 0;
-      background: var(--glass-bg-strong);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 var(--glass-edge), 0 4px 12px rgba(18, 22, 30, 0.16);
+      background: transparent;
+      border-top: 1px solid var(--glass-edge-hi);
+      border-left: 1px solid var(--glass-edge-hi-l);
+      border-right: 1px solid var(--glass-edge-lo-r);
+      border-bottom: 1px solid var(--glass-edge-lo);
+      box-shadow: 0 4px 12px rgba(18, 22, 30, 0.14);
     }
 
-    .hero-brand-wrap {
+    .brand-title {
       display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      flex: 1 1 480px;
-      min-width: 0;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+    }
+
+    .brand-en {
+      letter-spacing: 0.24em;
+      font-weight: 400;
+    }
+
+    .brand-sep {
+      opacity: 0.35;
+      font-weight: 300;
+    }
+
+    .brand-cn {
+      letter-spacing: 0.18em;
+      font-weight: 400;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+      margin-top: 1px;
     }
 
     .hero-copy {
-      flex: 1;
+      flex: 1 1 460px;
       min-width: 0;
     }
 
-    .hero-prism-art {
-      position: relative;
-      width: 104px;
-      height: 104px;
-      flex: 0 0 104px;
-      border-radius: 22px;
-      overflow: hidden;
-      background: var(--glass-bg-strong);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.72),
-        0 10px 24px -10px rgba(18, 22, 30, 0.24),
-        0 0 0 1px var(--glass-outline);
+    /* Gallery-grade slender serif typography */
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(22px, 2.4vw, 28px);
+      line-height: 1.44;
+      letter-spacing: 0.045em;
+      color: var(--ink);
     }
 
-    .hero-prism-art::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: inherit;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 40%, transparent 65%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    .hero p {
+      color: var(--ink-2);
+      letter-spacing: 0.015em;
     }
 
-    @media (max-width: 560px) {
-      .hero-brand-wrap { gap: 14px; }
-      .hero-prism-art { width: 76px; height: 76px; flex-basis: 76px; border-radius: 17px; }
+    .card-title-en {
+      font-family: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+      font-weight: 400;
+      font-size: 17.5px;
+      letter-spacing: 0.02em;
+      line-height: 1.42;
+    }
+
+    .panel h2,
+    .stat-val {
+      font-family: var(--font-display);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+    }
+
+    /* Refined beveled inner surfaces */
+    .stat-box,
+    .edition-card-btn,
+    .reason-box,
+    .book-meta-bar,
+    .reader-tools,
+    .insights-card,
+    .source-footer,
+    .gate-card,
+    .flashcard {
+      border-radius: 6px;
+    }
+
+    .stat-box,
+    .edition-card-btn {
+      background: var(--surface-2);
+      border-top: 1px solid var(--glass-edge-hi);
+      border-left: 1px solid var(--glass-edge-hi-l);
+      border-right: 1px solid var(--glass-edge-lo-r);
+      border-bottom: 1px solid var(--glass-edge-lo);
     }
 
     /* Graphite black / ivory inverted primary actions */
@@ -1400,8 +1491,19 @@
       background: var(--btn-primary-bg);
       color: var(--btn-primary-fg);
       border: 1px solid color-mix(in srgb, var(--btn-primary-bg) 82%, rgba(255, 255, 255, 0.22));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 16px -8px rgba(18, 22, 30, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 16px -8px rgba(18, 22, 30, 0.34);
       transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary {
+      border-radius: 8px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-secondary {
+      border-radius: 8px;
+      font-weight: 500;
     }
 
     .btn-primary:hover,
@@ -1447,38 +1549,39 @@
 
     .hero::before,
     .card::before {
-      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.08) 38%, transparent 68%);
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.06) 38%, transparent 68%);
     }
 
     .hero::after,
     .card::after {
       background:
-        radial-gradient(240px circle at calc(var(--mx) - 24px) calc(var(--my) - 12px), rgba(103, 232, 249, 0.14), transparent 64%),
-        radial-gradient(200px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 62%),
-        radial-gradient(240px circle at calc(var(--mx) + 22px) calc(var(--my) + 12px), rgba(251, 191, 36, 0.12), transparent 66%),
-        radial-gradient(260px circle at calc(var(--mx) + 8px) calc(var(--my) - 20px), rgba(196, 181, 253, 0.12), transparent 68%);
+        radial-gradient(240px circle at calc(var(--mx) - 24px) calc(var(--my) - 12px), rgba(103, 232, 249, 0.13), transparent 64%),
+        radial-gradient(200px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.14), transparent 62%),
+        radial-gradient(240px circle at calc(var(--mx) + 22px) calc(var(--my) + 12px), rgba(251, 191, 36, 0.11), transparent 66%),
+        radial-gradient(260px circle at calc(var(--mx) + 8px) calc(var(--my) - 20px), rgba(196, 181, 253, 0.11), transparent 68%);
     }
 
     body.night .hero::before,
     body.night .card::before {
-      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.025) 40%, transparent 70%);
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02) 40%, transparent 70%);
     }
 
     body.night .hero::after,
     body.night .card::after {
       background:
-        radial-gradient(240px circle at calc(var(--mx) - 24px) calc(var(--my) - 12px), rgba(56, 189, 248, 0.12), transparent 64%),
-        radial-gradient(200px circle at var(--mx) var(--my), rgba(236, 234, 228, 0.08), transparent 62%),
-        radial-gradient(240px circle at calc(var(--mx) + 22px) calc(var(--my) + 12px), rgba(251, 191, 36, 0.09), transparent 66%),
-        radial-gradient(260px circle at calc(var(--mx) + 8px) calc(var(--my) - 20px), rgba(196, 181, 253, 0.11), transparent 68%);
+        radial-gradient(240px circle at calc(var(--mx) - 24px) calc(var(--my) - 12px), rgba(56, 189, 248, 0.11), transparent 64%),
+        radial-gradient(200px circle at var(--mx) var(--my), rgba(236, 234, 228, 0.07), transparent 62%),
+        radial-gradient(240px circle at calc(var(--mx) + 22px) calc(var(--my) + 12px), rgba(251, 191, 36, 0.08), transparent 66%),
+        radial-gradient(260px circle at calc(var(--mx) + 8px) calc(var(--my) - 20px), rgba(196, 181, 253, 0.10), transparent 68%);
     }
 
     .card:hover {
       box-shadow:
-        inset 0 1px 0 var(--glass-edge),
-        0 0 0 1px var(--glass-outline),
+        inset 1px 1px 0 var(--glass-inset-hi),
+        inset -1px -1px 0 var(--glass-inset-lo),
         var(--glass-shadow-hover);
-      border-color: color-mix(in srgb, var(--glass-border) 88%, var(--accent) 12%);
+      border-top-color: var(--glass-edge-hi);
+      border-left-color: var(--glass-edge-hi-l);
     }
 
     /* Slender refractive spectrum reading progress line */
@@ -1512,7 +1615,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      body::before,
       .card.optical-enter {
         animation: none;
       }
@@ -1520,6 +1622,9 @@
         opacity: 1;
         transform: none;
         filter: none;
+      }
+      .gallery-bg {
+        transform: scale(1.03);
       }
       .hero::before,
       .hero::after,
@@ -1532,14 +1637,19 @@
   </style>
 </head>
 <body>
+  <div class="gallery-stage" aria-hidden="true">
+    <div class="gallery-bg" id="galleryBg"></div>
+    <div class="gallery-veil"></div>
+    <canvas id="causticCanvas"></canvas>
+  </div>
   <div class="progress-rail"><div class="progress-fill" id="readProgress"></div></div>
 
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand" id="brandHome">
         <div class="brand-logo"><img src="./prism-icon.jpg" alt="Prism 棱镜英语" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
-        <div>
-          <div class="brand-title">Prism Read · 棱镜严选 <span style="font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:1px 6px;border-radius:6px;margin-left:3px;">v4.0 · 光学版</span></div>
+        <div class="brand-text">
+          <div class="brand-title"><span class="brand-en">PRISM</span><span class="brand-sep" aria-hidden="true">|</span><span class="brand-cn">棱镜严选</span></div>
           <div class="brand-sub">精选外刊 · 开源英文书 · 睡前助眠听书舱</div>
         </div>
       </div>
@@ -1562,14 +1672,9 @@
     <section id="viewFeed">
       <div class="hero">
         <div class="hero-top">
-          <div class="hero-brand-wrap">
-            <div class="hero-prism-art">
-              <img src="./prism-logo.jpg" alt="PRISM 棱镜英语" style="width:100%;height:100%;object-fit:cover;display:block;">
-            </div>
-            <div class="hero-copy">
-              <h1>外刊精选、深度专栏与开源英文书，双版本随心精读听书</h1>
-              <p>涵盖 9 大垂直学科，收录精选外刊长文、深度专栏与公有领域开源经典英文书籍；全程由国产大模型辅助双语整理，支持精简速读、完整原版对照、点词收藏与定时睡前助眠听书。</p>
-            </div>
+          <div class="hero-copy">
+            <h1>外刊精选、深度专栏与开源英文书，双版本随心精读听书</h1>
+            <p>涵盖 9 大垂直学科，收录精选外刊长文、深度专栏与公有领域开源经典英文书籍；全程由国产大模型辅助双语整理，支持精简速读、完整原版对照、点词收藏与定时睡前助眠听书。</p>
           </div>
           <div class="hero-stats">
             <div class="stat-box">
@@ -3709,24 +3814,120 @@
 
     function initOpticalEffects() {
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const galleryBg = document.getElementById("galleryBg");
+      const canvas = document.getElementById("causticCanvas");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+
       let activeSurface = null;
-      let rafId = 0;
+      let moveRaf = 0;
       let pendingEvent = null;
+      let targetX = 0;
+      let targetY = 0;
+      let curX = 0;
+      let curY = 0;
+      let sceneRaf = 0;
+      let cw = 0;
+      let ch = 0;
 
       function clearSurface() {
         if (activeSurface) {
           activeSurface.style.setProperty("--optic-o", "0");
           activeSurface = null;
         }
+        targetX = 0;
+        targetY = 0;
       }
 
-      if (!reduceMotion) {
+      function resizeCaustic() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(cw * dpr));
+        canvas.height = Math.max(1, Math.floor(ch * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawCaustics(tSec) {
+        if (!ctx || !cw || !ch) return;
+        ctx.clearRect(0, 0, cw, ch);
+        const night = document.body.classList.contains("night");
+        const alphaBase = night ? 0.085 : 0.14;
+        const arcs = [
+          { x0: 0.42, y0: -0.08, cx: 0.72, cy: 0.28, x1: 1.08, y1: 0.62, r: 165, g: 232, b: 245, w: 96, phase: 0.0, spd: 0.18 },
+          { x0: 0.50, y0: -0.05, cx: 0.79, cy: 0.42, x1: 1.06, y1: 0.86, r: 255, g: 248, b: 234, w: 120, phase: 2.1, spd: 0.14 },
+          { x0: 0.34, y0: 0.18, cx: 0.66, cy: 0.54, x1: 1.05, y1: 0.96, r: 204, g: 190, b: 252, w: 84, phase: 4.0, spd: 0.12 }
+        ];
+        const ox = curX * 1.6;
+        const oy = curY * 1.2;
+
+        ctx.save();
+        ctx.lineCap = "round";
+        arcs.forEach((a) => {
+          const drift = Math.sin(tSec * a.spd + a.phase) * 28;
+          const sway = Math.cos(tSec * a.spd * 0.8 + a.phase) * 18;
+          const sx = cw * a.x0 + ox * 0.6;
+          const sy = ch * a.y0 + oy * 0.5 + sway * 0.4;
+          const cpx = cw * a.cx + drift + ox;
+          const cpy = ch * a.cy + sway + oy;
+          const ex = cw * a.x1 + ox * 0.4;
+          const ey = ch * a.y1 + oy * 0.4 + drift * 0.35;
+
+          const grad = ctx.createLinearGradient(sx, sy, ex, ey);
+          grad.addColorStop(0, `rgba(${a.r}, ${a.g}, ${a.b}, 0)`);
+          grad.addColorStop(0.45, `rgba(${a.r}, ${a.g}, ${a.b}, ${alphaBase})`);
+          grad.addColorStop(0.7, `rgba(255, 255, 255, ${alphaBase * 0.72})`);
+          grad.addColorStop(1, `rgba(${a.r}, ${a.g}, ${a.b}, 0)`);
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = a.w;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.quadraticCurveTo(cpx, cpy, ex, ey);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      function renderScene(now) {
+        sceneRaf = 0;
+        if (document.hidden) return;
+        curX += (targetX - curX) * 0.07;
+        curY += (targetY - curY) * 0.07;
+        if (galleryBg) {
+          galleryBg.style.setProperty("--px", `${curX.toFixed(2)}px`);
+          galleryBg.style.setProperty("--py", `${curY.toFixed(2)}px`);
+        }
+        drawCaustics((now || 0) * 0.001);
+        sceneRaf = window.requestAnimationFrame(renderScene);
+      }
+
+      function startScene() {
+        if (!reduceMotion && !sceneRaf && !document.hidden) {
+          sceneRaf = window.requestAnimationFrame(renderScene);
+        }
+      }
+
+      resizeCaustic();
+      window.addEventListener("resize", () => {
+        resizeCaustic();
+        if (reduceMotion) drawCaustics(0);
+      });
+
+      if (reduceMotion) {
+        drawCaustics(0);
+      } else {
         document.addEventListener("pointermove", (e) => {
           if (e.pointerType && e.pointerType !== "mouse") return;
+          const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+          const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+          targetX = -nx * 10;
+          targetY = -ny * 10;
+
           pendingEvent = e;
-          if (rafId) return;
-          rafId = window.requestAnimationFrame(() => {
-            rafId = 0;
+          if (moveRaf) return;
+          moveRaf = window.requestAnimationFrame(() => {
+            moveRaf = 0;
             const ev = pendingEvent;
             if (!ev) return;
             const target = ev.target && ev.target.closest ? ev.target.closest(".hero, .card") : null;
@@ -3749,6 +3950,15 @@
 
         document.addEventListener("pointerleave", clearSurface);
         window.addEventListener("blur", clearSurface);
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && sceneRaf) {
+            window.cancelAnimationFrame(sceneRaf);
+            sceneRaf = 0;
+          } else {
+            startScene();
+          }
+        });
+        startScene();
       }
 
       function staggerCards(container) {
