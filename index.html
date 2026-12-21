@@ -1634,6 +1634,291 @@
       }
     }
 
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .container {
+        padding: 0 12px;
+      }
+
+      /* 1. Topbar: 56px single row, no wrapping */
+      .topbar-inner {
+        height: 56px;
+        padding: 0;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+      .brand {
+        gap: 7px;
+        flex-shrink: 0;
+      }
+      .brand-logo {
+        width: 28px;
+        height: 28px;
+      }
+      .brand-title {
+        font-size: 13px;
+        gap: 4px;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+      .brand-en { letter-spacing: 0.1em; }
+      .brand-cn { letter-spacing: 0.06em; }
+      .brand-sub { display: none; }
+      .nav-pills {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 2px;
+        gap: 2px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .nav-pills::-webkit-scrollbar { display: none; }
+      .nav-btn {
+        padding: 5px 8px;
+        font-size: 11.5px;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .badge-count {
+        min-width: 16px;
+        height: 16px;
+        font-size: 10px;
+        padding: 0 4px;
+      }
+      .top-actions {
+        flex-shrink: 0;
+        gap: 4px;
+      }
+      .top-actions .pill-action {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+      .top-actions a.pill-action {
+        display: none;
+      }
+
+      /* 1. Hero: compact padding, 24px title, hide decorative subcopy */
+      .hero {
+        margin: 10px 0 10px;
+        padding: 18px 16px;
+        gap: 10px;
+        border-radius: 12px;
+      }
+      .hero-top { gap: 0; }
+      .hero-copy { flex: 1 1 100%; }
+      .hero h1 {
+        font-size: 24px;
+        line-height: 1.28;
+        margin: 0;
+        letter-spacing: 0.02em;
+      }
+      .hero p { display: none; }
+      #viewFeed .hero .hero-stats { display: none; }
+      .edition-bar {
+        padding-top: 10px;
+        gap: 8px;
+        flex-wrap: nowrap;
+      }
+      .edition-switch {
+        grid-template-columns: 1fr 1fr;
+        min-width: 0;
+        max-width: none;
+        gap: 6px;
+      }
+      .edition-card-btn {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .ed-title {
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .ed-desc { display: none; }
+      .ed-radio {
+        width: 14px;
+        height: 14px;
+      }
+      .book-quick-chip { display: none; }
+
+      /* 2. Type filter & 9-category strip: single-row horizontal scroll */
+      .filter-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .seg-group {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        max-width: 100%;
+      }
+      .seg-group::-webkit-scrollbar { display: none; }
+      .seg-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+      .search-box {
+        min-width: 0;
+        max-width: none;
+        width: 100%;
+      }
+      .search-box input {
+        padding: 7px 12px 7px 32px;
+        font-size: 13px;
+      }
+      .cat-row {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        margin-bottom: 12px;
+        padding-bottom: 2px;
+      }
+      .cat-row::-webkit-scrollbar { display: none; }
+      .cat-pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 5px 11px;
+        font-size: 12px;
+      }
+
+      /* 3. Cards & Reader compact density */
+      .cards-grid {
+        gap: 10px;
+      }
+      .card {
+        padding: 12px 14px;
+        gap: 7px;
+      }
+      .card-meta {
+        gap: 5px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .card-meta::-webkit-scrollbar { display: none; }
+      .tags-left {
+        flex-wrap: nowrap;
+        gap: 5px;
+      }
+      .tag {
+        font-size: 10.5px;
+        padding: 2px 7px;
+        line-height: 1.35;
+        white-space: nowrap;
+      }
+      .card-title-en {
+        font-size: 15.5px;
+        line-height: 1.35;
+      }
+      .card-title-zh {
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .reason-box {
+        font-size: 12px;
+        padding: 7px 10px;
+        line-height: 1.45;
+      }
+      .card-foot {
+        padding-top: 7px;
+        gap: 6px;
+      }
+      .card-btns { gap: 6px; }
+      .card-btns .btn-primary,
+      .card-btns .btn-secondary {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .reader-shell {
+        margin: 10px auto 24px;
+        padding: 16px 14px 28px;
+        border-radius: 12px;
+      }
+      .reader-nav {
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        gap: 8px;
+      }
+      .reader-tools {
+        margin: 12px 0 14px;
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .para-block {
+        padding: 10px 8px;
+        margin-bottom: 8px;
+      }
+      .para-en { line-height: 1.72; }
+      .para-zh { line-height: 1.65; }
+
+      /* Compact dock so bottom bar stays predictable & doesn't cover text */
+      .audio-dock {
+        bottom: 8px;
+        width: calc(100% - 16px);
+        padding: 8px 10px;
+        gap: 6px;
+        border-radius: 14px;
+      }
+      .dock-info {
+        min-width: 0;
+        width: 100%;
+      }
+      .dock-title {
+        max-width: 100%;
+        font-size: 12.5px;
+      }
+      .dock-controls {
+        width: 100%;
+        gap: 5px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .dock-controls::-webkit-scrollbar { display: none; }
+      .dock-controls > * { flex-shrink: 0; }
+      .play-circle {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+      }
+      .skip-btn {
+        width: 28px;
+        height: 28px;
+      }
+      .dock-select {
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+      .dock-controls .pill-action {
+        padding: 5px 9px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-sep,
+      .brand-cn {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 <body>
