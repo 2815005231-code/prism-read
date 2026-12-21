@@ -2,9 +2,15 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PRISM | 棱镜严选 — 精选外刊 · 开源英文书 · 睡前听书舱</title>
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/jpeg" href="./prism-icon.jpg">
+  <link rel="apple-touch-icon" href="./prism-logo.jpg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="棱镜严选" />
+  <meta name="theme-color" content="#e7e5e0" />
   <style>
     :root {
       --bg: #f6f4ee;
@@ -1996,6 +2002,72 @@
       }
     }
 
+    @media (display-mode: standalone) {
+      .topbar {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      .pwa-banner {
+        display: none !important;
+      }
+    }
+
+    .pwa-banner {
+      position: fixed;
+      top: calc(62px + env(safe-area-inset-top, 0px));
+      left: 12px;
+      right: 12px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--ink);
+      background: rgba(var(--panel-rgb), calc(var(--glass-alpha) + 0.36));
+      backdrop-filter: blur(var(--glass-blur)) saturate(142%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(142%);
+      border-top: 1px solid var(--glass-edge-hi);
+      border-left: 1px solid var(--glass-edge-hi-l);
+      border-right: 1px solid var(--glass-edge-lo-r);
+      border-bottom: 1px solid var(--glass-edge-lo);
+      box-shadow: var(--glass-shadow);
+    }
+    .pwa-banner-text {
+      line-height: 1.4;
+      min-width: 0;
+    }
+    .pwa-banner-text strong {
+      font-weight: 700;
+    }
+    .pwa-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pwa-install-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      white-space: nowrap;
+    }
+    .pwa-close-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(var(--panel-rgb), 0.3);
+      color: var(--ink-2);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
   </style>
 </head>
 <body>
@@ -2044,6 +2116,14 @@
       </div>
     </div>
   </header>
+
+  <div class="pwa-banner hidden" id="pwaInstallBanner" role="status" aria-live="polite">
+    <div class="pwa-banner-text" id="pwaInstallText"><strong>安装到桌面</strong> · 全屏无地址栏沉浸阅读听书</div>
+    <div class="pwa-banner-actions">
+      <button type="button" class="pwa-install-btn hidden" id="pwaInstallBtn">安装</button>
+      <button type="button" class="pwa-close-btn" id="pwaDismissBtn" aria-label="关闭安装提示">×</button>
+    </div>
+  </div>
 
   <main class="container">
     <!-- TAB 1: CURATED FEED -->
@@ -4437,6 +4517,71 @@
     }
 
     initOpticalEffects();
+
+    (function initPwa() {
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      const banner = document.getElementById("pwaInstallBanner");
+      const textEl = document.getElementById("pwaInstallText");
+      const installBtn = document.getElementById("pwaInstallBtn");
+      const dismissBtn = document.getElementById("pwaDismissBtn");
+      if (!banner || !textEl || !installBtn || !dismissBtn) return;
+
+      const isStandalone =
+        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+        window.navigator.standalone === true;
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || window.innerWidth <= 768;
+
+      if (isStandalone || !isMobile) return;
+
+      let dismissed = false;
+      try { dismissed = localStorage.getItem("prism_pwa_dismissed") === "1"; } catch (e) {}
+      if (dismissed) return;
+
+      let deferredPrompt = null;
+
+      function hideBanner(persist) {
+        banner.classList.add("hidden");
+        if (persist) {
+          try { localStorage.setItem("prism_pwa_dismissed", "1"); } catch (e) {}
+        }
+      }
+
+      dismissBtn.addEventListener("click", () => hideBanner(true));
+
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        hideBanner(true);
+      });
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        textEl.innerHTML = "<strong>安装到桌面</strong> · 全屏无地址栏沉浸阅读听书";
+        installBtn.classList.remove("hidden");
+        banner.classList.remove("hidden");
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        try { await deferredPrompt.userChoice; } catch (e) {}
+        deferredPrompt = null;
+        hideBanner(true);
+      });
+
+      if (isIOS) {
+        textEl.innerHTML = "<strong>安装到桌面</strong> · 点底部分享按钮 → 添加到主屏幕";
+        installBtn.classList.add("hidden");
+        banner.classList.remove("hidden");
+      }
+    })();
   </script>
 </body>
 </html>

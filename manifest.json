@@ -1,0 +1,21 @@
+{
+  "name": "PRISM 棱镜严选",
+  "short_name": "棱镜严选",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#c8c4bc",
+  "theme_color": "#e7e5e0",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./prism-icon.jpg",
+      "sizes": "256x256",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "./prism-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
