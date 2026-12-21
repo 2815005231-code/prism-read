@@ -1195,23 +1195,26 @@
     :root {
       --font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
       --bg: #e7e5e0;
-      --surface: rgba(255, 255, 255, 0.34);
-      --surface-2: rgba(255, 255, 255, 0.28);
-      --surface-hover: rgba(255, 255, 255, 0.46);
+      --glass-alpha: 0.16;
+      --glass-blur: 8px;
+      --panel-rgb: 255, 255, 255;
+      --surface: rgba(var(--panel-rgb), var(--glass-alpha));
+      --surface-2: rgba(var(--panel-rgb), var(--glass-alpha));
+      --surface-hover: rgba(var(--panel-rgb), calc(var(--glass-alpha) + 0.10));
       --ink: #1b2028;
       --ink-2: #434b57;
       --ink-3: #66707e;
       --border: rgba(29, 34, 43, 0.10);
-      --glass-bg: rgba(255, 255, 255, 0.30);
-      --glass-hero-bg: rgba(255, 255, 255, 0.24);
-      --glass-bar-bg: rgba(246, 245, 241, 0.56);
-      --glass-reader-bg: rgba(248, 247, 243, 0.78);
-      --glass-modal-bg: rgba(250, 249, 245, 0.86);
-      --glass-edge-hi: rgba(255, 255, 255, 0.78);
-      --glass-edge-hi-l: rgba(255, 255, 255, 0.60);
-      --glass-edge-lo: rgba(29, 34, 43, 0.14);
-      --glass-edge-lo-r: rgba(29, 34, 43, 0.10);
-      --glass-inset-hi: rgba(255, 255, 255, 0.50);
+      --glass-bg: rgba(var(--panel-rgb), var(--glass-alpha));
+      --glass-hero-bg: rgba(var(--panel-rgb), var(--glass-alpha));
+      --glass-bar-bg: rgba(var(--panel-rgb), var(--glass-alpha));
+      --glass-reader-bg: rgba(var(--panel-rgb), var(--glass-alpha));
+      --glass-modal-bg: rgba(var(--panel-rgb), calc(var(--glass-alpha) + 0.56));
+      --glass-edge-hi: rgba(255, 255, 255, 0.72);
+      --glass-edge-hi-l: rgba(255, 255, 255, 0.58);
+      --glass-edge-lo: rgba(29, 34, 43, 0.16);
+      --glass-edge-lo-r: rgba(29, 34, 43, 0.12);
+      --glass-inset-hi: rgba(255, 255, 255, 0.44);
       --glass-inset-lo: rgba(29, 34, 43, 0.05);
       --glass-shadow: 0 14px 36px -14px rgba(18, 24, 34, 0.14), 0 2px 8px rgba(18, 24, 34, 0.04);
       --glass-shadow-hover: 0 22px 46px -16px rgba(18, 24, 34, 0.20), 0 4px 12px rgba(18, 24, 34, 0.06);
@@ -1219,22 +1222,24 @@
       --btn-primary-fg: #f7f6f2;
     }
 
-    body.night {
+    body.night,
+    html[data-theme="dark"] {
       --bg: #0c0e12;
-      --surface: rgba(16, 19, 26, 0.54);
-      --surface-2: rgba(22, 26, 36, 0.52);
-      --surface-hover: rgba(30, 36, 48, 0.68);
+      --panel-rgb: 14, 17, 24;
+      --surface: rgba(var(--panel-rgb), var(--glass-alpha));
+      --surface-2: rgba(var(--panel-rgb), var(--glass-alpha));
+      --surface-hover: rgba(var(--panel-rgb), calc(var(--glass-alpha) + 0.14));
       --ink: #eceae4;
       --ink-2: #b8c0cc;
       --ink-3: #838ea0;
       --border: rgba(236, 234, 228, 0.10);
-      --glass-bg: rgba(16, 18, 24, 0.48);
-      --glass-hero-bg: rgba(16, 18, 24, 0.46);
-      --glass-bar-bg: rgba(13, 16, 22, 0.66);
-      --glass-reader-bg: rgba(14, 17, 23, 0.84);
-      --glass-modal-bg: rgba(16, 20, 28, 0.88);
-      --glass-edge-hi: rgba(255, 255, 255, 0.22);
-      --glass-edge-hi-l: rgba(255, 255, 255, 0.15);
+      --glass-bg: rgba(var(--panel-rgb), var(--glass-alpha));
+      --glass-hero-bg: rgba(var(--panel-rgb), var(--glass-alpha));
+      --glass-bar-bg: rgba(var(--panel-rgb), var(--glass-alpha));
+      --glass-reader-bg: rgba(var(--panel-rgb), var(--glass-alpha));
+      --glass-modal-bg: rgba(var(--panel-rgb), calc(var(--glass-alpha) + 0.56));
+      --glass-edge-hi: rgba(255, 255, 255, 0.24);
+      --glass-edge-hi-l: rgba(255, 255, 255, 0.16);
       --glass-edge-lo: rgba(0, 0, 0, 0.56);
       --glass-edge-lo-r: rgba(0, 0, 0, 0.44);
       --glass-inset-hi: rgba(255, 255, 255, 0.11);
@@ -1279,21 +1284,22 @@
       inset: 0;
       background:
         linear-gradient(96deg,
-          rgba(235, 233, 228, 0.88) 0%,
-          rgba(235, 233, 228, 0.68) 38%,
-          rgba(235, 233, 228, 0.30) 68%,
-          rgba(235, 233, 228, 0.14) 100%),
-        linear-gradient(180deg, rgba(245, 243, 239, 0.24) 0%, transparent 28%, rgba(231, 229, 224, 0.36) 100%);
+          rgba(235, 233, 228, 0.56) 0%,
+          rgba(235, 233, 228, 0.34) 40%,
+          rgba(235, 233, 228, 0.12) 70%,
+          rgba(235, 233, 228, 0.04) 100%),
+        linear-gradient(180deg, rgba(245, 243, 239, 0.12) 0%, transparent 32%, rgba(231, 229, 224, 0.18) 100%);
     }
 
-    body.night .gallery-veil {
+    body.night .gallery-veil,
+    html[data-theme="dark"] .gallery-veil {
       background:
         linear-gradient(96deg,
-          rgba(10, 12, 16, 0.88) 0%,
-          rgba(10, 12, 16, 0.68) 40%,
-          rgba(10, 12, 16, 0.36) 72%,
-          rgba(10, 12, 16, 0.20) 100%),
-        linear-gradient(180deg, rgba(12, 14, 18, 0.30) 0%, transparent 32%, rgba(12, 14, 18, 0.56) 100%);
+          rgba(10, 12, 16, 0.62) 0%,
+          rgba(10, 12, 16, 0.40) 42%,
+          rgba(10, 12, 16, 0.18) 72%,
+          rgba(10, 12, 16, 0.06) 100%),
+        linear-gradient(180deg, rgba(12, 14, 18, 0.16) 0%, transparent 34%, rgba(12, 14, 18, 0.34) 100%);
     }
 
     #causticCanvas {
@@ -1315,13 +1321,19 @@
     /* Architectural beveled crystal glass surfaces */
     .topbar,
     .hero,
+    .nav-pills,
+    .seg-group,
+    .search-box input,
+    .cat-pill,
     .card,
     .reader-shell,
     .panel,
     .audio-dock,
-    .modal-box {
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
+    .modal-box,
+    .opacity-pop {
+      background: rgba(var(--panel-rgb), var(--glass-alpha));
+      backdrop-filter: blur(var(--glass-blur)) saturate(142%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(142%);
       border-top: 1px solid var(--glass-edge-hi);
       border-left: 1px solid var(--glass-edge-hi-l);
       border-right: 1px solid var(--glass-edge-lo-r);
@@ -1333,7 +1345,6 @@
     }
 
     .topbar {
-      background: var(--glass-bar-bg);
       border-top: none;
       border-left: none;
       border-right: none;
@@ -1341,43 +1352,92 @@
       box-shadow: inset 0 -1px 0 var(--glass-edge-hi), 0 8px 24px -14px rgba(15, 20, 28, 0.14);
     }
 
-    .hero {
-      background: var(--glass-hero-bg);
-      backdrop-filter: blur(24px) saturate(135%);
-      -webkit-backdrop-filter: blur(24px) saturate(135%);
-      border-radius: 12px;
+    .cat-pill.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
     }
 
-    .card {
-      background: var(--glass-bg);
-      border-radius: 8px;
-    }
-
-    .panel {
-      background: var(--glass-bg);
-      border-radius: 10px;
-    }
-
-    .audio-dock {
-      background: var(--glass-bar-bg);
-      border-radius: 12px;
-    }
-
+    .hero { border-radius: 12px; }
+    .card { border-radius: 8px; }
+    .panel { border-radius: 10px; }
+    .audio-dock { border-radius: 12px; }
     .modal-box {
-      background: var(--glass-modal-bg);
+      background: rgba(var(--panel-rgb), calc(var(--glass-alpha) + 0.56));
       border-radius: 10px;
     }
-
-    .reader-shell {
-      background: var(--glass-reader-bg);
-      backdrop-filter: blur(26px) saturate(125%);
-      -webkit-backdrop-filter: blur(26px) saturate(125%);
-      border-radius: 12px;
-    }
+    .reader-shell { border-radius: 12px; }
 
     .card.is-book {
       border-left: 3px solid var(--book-spine, #1d4ed8);
-      background: linear-gradient(135deg, var(--glass-bg) 0%, color-mix(in srgb, var(--book-spine, #1d4ed8) 6%, var(--glass-bg)) 100%);
+      background: linear-gradient(135deg, rgba(var(--panel-rgb), var(--glass-alpha)) 0%, color-mix(in srgb, var(--book-spine, #1d4ed8) 6%, rgba(var(--panel-rgb), var(--glass-alpha))) 100%);
+    }
+
+    /* Live optical glass opacity popover */
+    .opacity-ctrl-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .opacity-pop {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 272px;
+      padding: 14px 15px;
+      border-radius: 12px;
+      z-index: 65;
+      background: rgba(var(--panel-rgb), calc(var(--glass-alpha) + 0.42));
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .opacity-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .opacity-pop-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .opacity-pop-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-ink);
+      white-space: nowrap;
+    }
+    .opacity-range {
+      width: 100%;
+      accent-color: var(--ink);
+      cursor: pointer;
+      height: 5px;
+    }
+    .opacity-presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .opacity-preset-btn {
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(var(--panel-rgb), 0.24);
+      color: var(--ink-2);
+      transition: all 0.15s ease;
+    }
+    .opacity-preset-btn:hover {
+      border-color: var(--ink-2);
+      color: var(--ink);
+    }
+    .opacity-preset-btn.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border-color: var(--btn-primary-bg);
     }
 
     /* Compact architectural brand mark & wide-tracked masthead */
@@ -1714,6 +1774,10 @@
       .top-actions a.pill-action {
         display: none;
       }
+      .opacity-pop {
+        right: -4px;
+        width: min(272px, calc(100vw - 24px));
+      }
 
       /* 1. Hero: leave top visual window for vertical prism sculpture */
       .hero {
@@ -1959,6 +2023,22 @@
       </nav>
 
       <div class="top-actions">
+        <div class="opacity-ctrl-wrap">
+          <button class="pill-action" id="prismOpacityBtn" type="button" aria-expanded="false" aria-controls="prismOpacityPop" title="调节光学玻璃透明度">◇ 16%</button>
+          <div class="opacity-pop hidden" id="prismOpacityPop" role="dialog" aria-label="光学玻璃透明度">
+            <div class="opacity-pop-head">
+              <span class="opacity-pop-title">光学玻璃透明度</span>
+              <span class="opacity-pop-val" id="prismOpacityReadout">16% · 极透光学</span>
+            </div>
+            <input type="range" class="opacity-range" id="prismOpacityRange" min="0" max="80" step="2" value="16" aria-label="玻璃透明度百分比" />
+            <div class="opacity-presets">
+              <button type="button" class="opacity-preset-btn" data-pct="8">水晶全透 8%</button>
+              <button type="button" class="opacity-preset-btn" data-pct="16">标准光学 16%</button>
+              <button type="button" class="opacity-preset-btn" data-pct="42">柔和磨砂 42%</button>
+              <button type="button" class="opacity-preset-btn" data-pct="72">护眼精读 72%</button>
+            </div>
+          </div>
+        </div>
         <button class="pill-action" id="themeToggle">🌙 睡前模式</button>
         <a class="pill-action" href="https://prism-english-yin.site" target="_blank" rel="noopener noreferrer">原版棱镜英语 ↗</a>
       </div>
@@ -3662,6 +3742,7 @@
         document.body.classList.toggle("night", state.night);
         document.getElementById("themeToggle").textContent = state.night ? "☀️ 暖纸模式" : "🌙 睡前模式";
         safeLSSet("prism_v3_night", state.night);
+        if (window.__applyPrismGlassOpacity) window.__applyPrismGlassOpacity();
       });
 
       document.getElementById("sourceFilterGroup").addEventListener("click", e => {
@@ -4109,6 +4190,73 @@
     }
 
     init();
+
+    (function initPrismGlassOpacity() {
+      const KEY = "prism_glass_pct";
+      const btn = document.getElementById("prismOpacityBtn");
+      const pop = document.getElementById("prismOpacityPop");
+      const range = document.getElementById("prismOpacityRange");
+      const readout = document.getElementById("prismOpacityReadout");
+      if (!btn || !pop || !range || !readout) return;
+
+      let pct = 16;
+      try {
+        const saved = localStorage.getItem(KEY);
+        if (saved !== null) {
+          const parsed = Number(saved);
+          if (Number.isFinite(parsed)) pct = Math.max(0, Math.min(80, Math.round(parsed / 2) * 2));
+        }
+      } catch (e) {}
+
+      function glassLabel(n) {
+        if (n <= 10) return "水晶全透";
+        if (n <= 24) return "极透光学";
+        if (n <= 52) return "柔和磨砂";
+        return "护眼精读";
+      }
+
+      function apply(nextPct, persist) {
+        if (typeof nextPct === "number" && Number.isFinite(nextPct)) {
+          pct = Math.max(0, Math.min(80, Math.round(nextPct / 2) * 2));
+        }
+        const isNight = document.body.classList.contains("night") || document.documentElement.getAttribute("data-theme") === "dark";
+        const alpha = isNight ? Math.min(0.86, (pct / 100) * 1.15 + 0.06) : (pct / 100);
+        const blur = Math.round(4 + (pct / 80) * 16) + "px";
+        document.documentElement.style.setProperty("--glass-alpha", alpha.toFixed(3));
+        document.documentElement.style.setProperty("--glass-blur", blur);
+        btn.textContent = `◇ ${pct}%`;
+        readout.textContent = `${pct}% · ${glassLabel(pct)}`;
+        range.value = String(pct);
+        pop.querySelectorAll(".opacity-preset-btn").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.pct) === pct);
+        });
+        if (persist) {
+          try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+        }
+      }
+
+      window.__applyPrismGlassOpacity = () => apply(pct, false);
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = pop.classList.contains("hidden");
+        pop.classList.toggle("hidden", !willOpen);
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+      pop.addEventListener("click", (e) => e.stopPropagation());
+      range.addEventListener("input", () => apply(Number(range.value), true));
+      pop.querySelectorAll(".opacity-preset-btn").forEach((b) => {
+        b.addEventListener("click", () => apply(Number(b.dataset.pct), true));
+      });
+      document.addEventListener("click", () => {
+        if (!pop.classList.contains("hidden")) {
+          pop.classList.add("hidden");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      apply(pct, false);
+    })();
 
     function initOpticalEffects() {
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
