@@ -1635,6 +1635,19 @@
     }
 
     @media (max-width: 768px) {
+      .gallery-bg {
+        background-image: url("./prism-hero-mobile.jpg");
+        background-position: center top;
+        background-size: cover;
+      }
+      .gallery-veil {
+        background: linear-gradient(180deg, rgba(232,229,222,0) 0%, rgba(232,229,222,0) 36%, rgba(232,229,222,0.56) 54%, rgba(232,229,222,0.84) 100%);
+      }
+      body.night .gallery-veil,
+      html[data-theme="dark"] .gallery-veil {
+        background: linear-gradient(180deg, rgba(10,12,17,0.06) 0%, rgba(10,12,17,0.12) 36%, rgba(10,12,17,0.68) 56%, rgba(10,12,17,0.88) 100%);
+      }
+
       body {
         padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px));
       }
@@ -1702,9 +1715,9 @@
         display: none;
       }
 
-      /* 1. Hero: compact padding, 24px title, hide decorative subcopy */
+      /* 1. Hero: leave top visual window for vertical prism sculpture */
       .hero {
-        margin: 10px 0 10px;
+        margin: 36vh 0 10px;
         padding: 18px 16px;
         gap: 10px;
         border-radius: 12px;
@@ -4138,11 +4151,18 @@
         ctx.clearRect(0, 0, cw, ch);
         const night = document.body.classList.contains("night");
         const alphaBase = night ? 0.085 : 0.14;
-        const arcs = [
-          { x0: 0.42, y0: -0.08, cx: 0.72, cy: 0.28, x1: 1.08, y1: 0.62, r: 165, g: 232, b: 245, w: 96, phase: 0.0, spd: 0.18 },
-          { x0: 0.50, y0: -0.05, cx: 0.79, cy: 0.42, x1: 1.06, y1: 0.86, r: 255, g: 248, b: 234, w: 120, phase: 2.1, spd: 0.14 },
-          { x0: 0.34, y0: 0.18, cx: 0.66, cy: 0.54, x1: 1.05, y1: 0.96, r: 204, g: 190, b: 252, w: 84, phase: 4.0, spd: 0.12 }
-        ];
+        const isMobile = window.innerWidth <= 768;
+        const arcs = isMobile
+          ? [
+              { x0: 0.24, y0: 0.04, cx: 0.54, cy: 0.34, x1: 0.96, y1: 0.62, r: 165, g: 232, b: 245, w: 72, phase: 0.0, spd: 0.18 },
+              { x0: 0.32, y0: 0.02, cx: 0.54, cy: 0.34, x1: 0.98, y1: 0.72, r: 255, g: 248, b: 234, w: 92, phase: 2.1, spd: 0.14 },
+              { x0: 0.20, y0: 0.14, cx: 0.54, cy: 0.34, x1: 0.94, y1: 0.80, r: 204, g: 190, b: 252, w: 64, phase: 4.0, spd: 0.12 }
+            ]
+          : [
+              { x0: 0.42, y0: -0.08, cx: 0.72, cy: 0.28, x1: 1.08, y1: 0.62, r: 165, g: 232, b: 245, w: 96, phase: 0.0, spd: 0.18 },
+              { x0: 0.50, y0: -0.05, cx: 0.79, cy: 0.42, x1: 1.06, y1: 0.86, r: 255, g: 248, b: 234, w: 120, phase: 2.1, spd: 0.14 },
+              { x0: 0.34, y0: 0.18, cx: 0.66, cy: 0.54, x1: 1.05, y1: 0.96, r: 204, g: 190, b: 252, w: 84, phase: 4.0, spd: 0.12 }
+            ];
         const ox = curX * 1.6;
         const oy = curY * 1.2;
 
