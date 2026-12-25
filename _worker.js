@@ -13,16 +13,65 @@ export default {
 
     if (url.pathname === "/api/dict" && request.method === "POST") {
       try {
-        const { word, sentence } = await request.json();
-        const cleanWord = String(word || "").trim().slice(0, 48);
-        const cleanSent = String(sentence || "").trim().slice(0, 500);
-        if (!cleanWord) {
-          return jsonResp({ error: "Missing word" }, 400);
-        }
-
+        const body = await request.json();
+        const mode = String(body?.mode || "word").trim();
         const apiKey = env.LLM_API_KEY;
         const baseUrl = (env.LLM_BASE_URL || "https://open.bigmodel.cn/api/paas/v4").replace(/\/+$/, "");
         const model = env.LLM_MODEL || "glm-4-flash";
+
+        if (mode === "paragraph") {
+          const cleanText = String(body?.text || "").trim().slice(0, 1200);
+          const needZh = body?.needZh !== false;
+          if (!cleanText) {
+            return jsonResp({ error: "Missing paragraph text" }, 400);
+          }
+          if (!apiKey) {
+            return jsonResp({
+              error: "未配置国产大模型 LLM_API_KEY，可点击降级离线词典补全",
+              code: "LLM_UNAVAILABLE",
+            }, 503);
+          }
+
+          const zhRule = needZh
+            ? `"zh":"自然流畅的简体中文译文"`
+            : `"zh":""`;
+          const paraPrompt = `你是英语精读助教。请对下面英文段落仅返回纯JSON（不要markdown代码块或多余解释）：
+{${zhRule},"syntaxNote":"用简体中文一句话拆解本段最核心长难句的主干与从句结构(<=70字)","keyClause":"摘录原段中最值得精读的1个从句或地道搭配片段"}
+段落：${cleanText}`;
+
+          const resp = await fetch(`${baseUrl}/chat/completions`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${apiKey}`,
+            },
+            body: JSON.stringify({
+              model,
+              temperature: 0.15,
+              max_tokens: 420,
+              messages: [{ role: "user", content: paraPrompt }],
+            }),
+          });
+          if (!resp.ok) {
+            return jsonResp({ error: `边缘大模型响应异常 (${resp.status})`, code: "LLM_HTTP_ERROR" }, 502);
+          }
+          const data = await resp.json();
+          const parsed = extractJsonObject(data?.choices?.[0]?.message?.content || "");
+          if (!parsed || typeof parsed !== "object") {
+            return jsonResp({ error: "段落解析结果格式异常，请重试或降级离线补全", code: "LLM_PARSE_ERROR" }, 502);
+          }
+          return jsonResp({
+            zh: String(parsed.zh || "").trim(),
+            syntaxNote: String(parsed.syntaxNote || "").trim(),
+            keyClause: String(parsed.keyClause || "").trim(),
+          });
+        }
+
+        const cleanWord = String(body?.word || "").trim().slice(0, 48);
+        const cleanSent = String(body?.sentence || "").trim().slice(0, 500);
+        if (!cleanWord) {
+          return jsonResp({ error: "Missing word" }, 400);
+        }
 
         if (!apiKey) {
           return jsonResp({
@@ -52,11 +101,15 @@ export default {
             messages: [{ role: "user", content: prompt }],
           }),
         });
+        if (!resp.ok) {
+          return jsonResp({ error: `边缘词典响应异常 (${resp.status})`, code: "LLM_HTTP_ERROR" }, 502);
+        }
         const data = await resp.json();
-        const raw = (data?.choices?.[0]?.message?.content || "{}")
-          .replace(/^```json\s*|\s*```$/g, "")
-          .trim();
-        return jsonResp(JSON.parse(raw));
+        const parsed = extractJsonObject(data?.choices?.[0]?.message?.content || "");
+        if (!parsed || typeof parsed !== "object") {
+          return jsonResp({ error: "词典解析结果格式异常，请稍后重试。", code: "LLM_PARSE_ERROR" }, 502);
+        }
+        return jsonResp(parsed);
       } catch (err) {
         return jsonResp({ error: "词典解析服务暂时繁忙，请稍后重试。" }, 500);
       }
@@ -65,6 +118,26 @@ export default {
     return env.ASSETS.fetch(request);
   },
 };
+
+function extractJsonObject(text) {
+  const cleaned = String(text || "")
+    .replace(/^```json\s*|^```\s*|\s*```$/gi, "")
+    .trim();
+  try {
+    return JSON.parse(cleaned);
+  } catch (e) {
+    const start = cleaned.indexOf("{");
+    const end = cleaned.lastIndexOf("}");
+    if (start !== -1 && end > start) {
+      try {
+        return JSON.parse(cleaned.slice(start, end + 1));
+      } catch (e2) {
+        return null;
+      }
+    }
+    return null;
+  }
+}
 
 function jsonResp(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
