@@ -1,0 +1,525 @@
+/* Prism Read — Unified Physical Motion Layer
+ * Aesthetic: Prism Hero × Silver Gelatin × 16% Optical Glass
+ * Zero external dependencies. No third-party URLs.
+ */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-5: cubic-bezier(0.34, 1.24, 0.64, 1);
+  --dur-light: 280ms;
+  --dur-heavy: 520ms;
+  --dur-follow: 150ms;
+  --stagger-step: 40ms;
+}
+
+/* =========================================================
+ * 1. Instant Follow × Velocity Micro-Deformation
+ *    (a) 16% Optical Glass Opacity Slider
+ *    (b) Nocturne Sleep Cabin Fluted Glass Progress Edge
+ * ========================================================= */
+
+body input.opacity-range {
+  --slider-progress: 20%;
+  --pm-thumb-sx: 1;
+  --pm-thumb-sy: 1;
+  --pm-track-size: 5px;
+  --pm-thumb-size: 15px;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+body input.opacity-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* WebKit / Blink track & thumb (declared separately from Firefox) */
+body input.opacity-range::-webkit-slider-runnable-track {
+  height: var(--pm-track-size);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    to right,
+    var(--ink) var(--slider-progress),
+    rgba(var(--panel-rgb), 0.28) var(--slider-progress)
+  );
+  transition: background 140ms var(--ease-out-expo);
+}
+
+body input.opacity-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--pm-thumb-size);
+  height: var(--pm-thumb-size);
+  margin-top: calc((var(--pm-track-size) - var(--pm-thumb-size)) / 2 - 1px);
+  border-radius: 999px;
+  border: 2px solid rgba(244, 243, 238, 0.92);
+  background: var(--ink);
+  box-shadow:
+    0 2px 8px rgba(12, 14, 18, 0.30),
+    0 0 0 1px rgba(20, 21, 24, 0.14);
+  transform: scaleX(var(--pm-thumb-sx, 1)) scaleY(var(--pm-thumb-sy, 1));
+  transition: transform 180ms var(--ease-out-expo), box-shadow 180ms ease;
+  will-change: transform;
+}
+
+body input.opacity-range.pm-dragging::-webkit-slider-runnable-track,
+body input.opacity-range.pm-dragging::-webkit-slider-thumb {
+  transition: none !important;
+}
+
+body input.opacity-range.pm-settling::-webkit-slider-thumb {
+  transition: transform 100ms var(--ease-out-expo) !important;
+}
+
+/* Firefox track, progress & thumb (declared separately from WebKit) */
+body input.opacity-range::-moz-range-track {
+  height: var(--pm-track-size);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(var(--panel-rgb), 0.28);
+}
+
+body input.opacity-range::-moz-range-progress {
+  height: var(--pm-track-size);
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+body input.opacity-range::-moz-range-thumb {
+  width: var(--pm-thumb-size);
+  height: var(--pm-thumb-size);
+  border-radius: 999px;
+  border: 2px solid rgba(244, 243, 238, 0.92);
+  background: var(--ink);
+  box-shadow:
+    0 2px 8px rgba(12, 14, 18, 0.30),
+    0 0 0 1px rgba(20, 21, 24, 0.14);
+  transform: scaleX(var(--pm-thumb-sx, 1)) scaleY(var(--pm-thumb-sy, 1));
+  transition: transform 180ms var(--ease-out-expo), box-shadow 180ms ease;
+  will-change: transform;
+}
+
+body input.opacity-range.pm-dragging::-moz-range-thumb,
+body input.opacity-range.pm-dragging::-moz-range-progress {
+  transition: none !important;
+}
+
+body input.opacity-range.pm-settling::-moz-range-thumb {
+  transition: transform 100ms var(--ease-out-expo) !important;
+}
+
+/* Fluted glass progress bar refraction edge dynamic skew (-18deg ~ 4deg) */
+body .prism-opt-edge,
+body .fluted-edge {
+  transform: translateX(-50%) skewX(var(--edge-skew, -7deg));
+  will-change: left, transform;
+}
+
+body .prism-mini-bar.is-dragging .prism-opt-wave,
+body .prism-mini-bar.is-dragging .prism-opt-edge,
+body .prism-mini-bar.is-dragging .fluted-edge,
+body .prism-mini-bar.pm-dragging .prism-opt-wave,
+body .prism-mini-bar.pm-dragging .prism-opt-edge,
+body .prism-mini-bar.pm-dragging .fluted-edge {
+  transition: none !important;
+}
+
+body .prism-mini-bar.pm-edge-settle .prism-opt-edge,
+body .prism-mini-bar.pm-edge-settle .fluted-edge {
+  transition:
+    transform 100ms var(--ease-out-expo),
+    left 260ms var(--ease-out-expo),
+    opacity 220ms ease;
+}
+
+/* =========================================================
+ * 2. 40ms Staggered Entrance (first 10 visible items only)
+ * ========================================================= */
+
+@keyframes pmStaggerIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Disable legacy 38ms blur entrance to avoid double animation & GPU churn */
+body .card.optical-enter {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body .pm-stagger-item {
+    animation: pmStaggerIn var(--dur-light) var(--ease-out-expo) calc(var(--pm-idx, 0) * var(--stagger-step)) both;
+  }
+}
+
+/* =========================================================
+ * 3. Light vs Heavy Motion Tiering
+ *    - Light (280ms --ease-spring-5, 5% capped overshoot)
+ *    - Heavy (520ms --ease-out-expo, zero overshoot)
+ * ========================================================= */
+
+@keyframes pmFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pmLightPop {
+  from {
+    transform: translate3d(0, 10px, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pmHeavySheetIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pmHeavyPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Light tier: Toast notifications */
+body .toast {
+  opacity: 0;
+  transform: translate3d(-50%, -12px, 0) scale(0.96);
+  transition:
+    opacity var(--dur-light) var(--ease-out-expo),
+    transform var(--dur-light) var(--ease-spring-5);
+}
+
+body .toast.show {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Light tier: Word lookup bubble, opacity popover, PWA hint */
+  body #wordModal.open .modal-box {
+    animation:
+      pmLightPop var(--dur-light) var(--ease-spring-5) both,
+      pmFadeIn 180ms var(--ease-out-expo) both;
+  }
+
+  body .opacity-pop:not(.hidden) {
+    transform-origin: top right;
+    animation:
+      pmLightPop var(--dur-light) var(--ease-spring-5) both,
+      pmFadeIn 180ms var(--ease-out-expo) both;
+  }
+
+  body .pwa-banner:not(.hidden) {
+    animation:
+      pmLightPop var(--dur-light) var(--ease-spring-5) both,
+      pmFadeIn 180ms var(--ease-out-expo) both;
+  }
+
+  /* Heavy tier: Nocturne fullscreen sleep cabin, modals, reader & async parse drawers */
+  body .modal-backdrop.open {
+    animation: pmFadeIn 220ms var(--ease-out-expo) both;
+  }
+
+  body .sleep-sheet:not(.hidden) {
+    animation: pmHeavySheetIn var(--dur-heavy) var(--ease-out-expo) both;
+  }
+
+  body #sleepModal.open .modal-box,
+  body #feedbackModal.open .modal-box {
+    animation: pmHeavyPanelIn var(--dur-heavy) var(--ease-out-expo) both;
+  }
+
+  body .pm-heavy-enter {
+    animation: pmHeavyPanelIn var(--dur-heavy) var(--ease-out-expo) both;
+  }
+}
+
+/* =========================================================
+ * 4. Track Switch Delayed Follow (150ms) × Low-Freq Charged Switches
+ * ========================================================= */
+
+/* Nocturne ambient halo (sits behind SVG book cover / breath sphere) */
+.pm-sleep-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 176px;
+  height: 176px;
+  margin-left: -88px;
+  margin-top: -88px;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(244, 243, 238, 0.22) 0%,
+    rgba(198, 194, 184, 0.11) 42%,
+    rgba(108, 104, 96, 0.04) 68%,
+    transparent 100%
+  );
+  opacity: 0.72;
+  transition: opacity 320ms var(--ease-out-expo), transform 320ms var(--ease-out-expo);
+}
+
+.pm-sleep-halo.is-playing {
+  opacity: 1;
+}
+
+body #sleepVisualFocus {
+  position: relative;
+  z-index: 1;
+}
+
+/* Minimal Silver Gelatin 3-bar playback wave indicator */
+.pm-wave-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  height: 12px;
+  padding: 0 2px;
+  vertical-align: middle;
+}
+
+.pm-wave-icon i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--sg-paper, #f4f3ee);
+  opacity: 0.78;
+  transform-origin: center bottom;
+  transition: height 200ms var(--ease-out-expo), opacity 200ms ease;
+}
+
+.pm-wave-icon i:nth-child(2) {
+  height: 6px;
+  opacity: 0.92;
+}
+
+@keyframes pmWaveBar {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.65; }
+  50% { transform: scaleY(1.45); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pm-wave-icon.is-playing i:nth-child(1) {
+    height: 7px;
+    animation: pmWaveBar 920ms var(--ease-out-expo) infinite;
+  }
+  .pm-wave-icon.is-playing i:nth-child(2) {
+    height: 9px;
+    animation: pmWaveBar 780ms var(--ease-out-expo) 120ms infinite;
+  }
+  .pm-wave-icon.is-playing i:nth-child(3) {
+    height: 6px;
+    animation: pmWaveBar 1040ms var(--ease-out-expo) 240ms infinite;
+  }
+}
+
+/* Lead & Follow choreography on sleep cabin track switch */
+@keyframes pmLeadSettle {
+  from {
+    opacity: 0.55;
+    transform: translate3d(calc(var(--pm-dir, 1) * 14px), 0, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pmFollowHalo {
+  from {
+    opacity: 0.25;
+    transform: translate3d(calc(var(--pm-dir, 1) * -12px), 0, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pmFollowWave {
+  from {
+    opacity: 0.22;
+    transform: translate3d(calc(var(--pm-dir, 1) * -8px), 0, 0) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Uses independent CSS `translate` so it never collides with `transform: translateX(-50%) skewX(...)` */
+@keyframes pmFollowEdge {
+  from {
+    opacity: 0.42;
+    translate: calc(var(--pm-dir, 1) * -10px) 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body #sleepSheet.pm-track-switch #sleepVisualFocus,
+  body #sleepSheet.pm-track-switch #sleepTitle {
+    animation: pmLeadSettle var(--dur-light) var(--ease-spring-5) both;
+  }
+
+  body #sleepSheet.pm-track-switch .pm-sleep-halo {
+    animation: pmFollowHalo 320ms var(--ease-out-expo) var(--dur-follow) both;
+  }
+
+  body #sleepSheet.pm-track-switch .pm-wave-icon {
+    animation: pmFollowWave 320ms var(--ease-out-expo) var(--dur-follow) both;
+  }
+
+  body #sleepSheet.pm-track-switch #sleepOpticalBarHost .prism-opt-edge,
+  body #sleepSheet.pm-track-switch #sleepOpticalBarHost .fluted-edge {
+    animation: pmFollowEdge 320ms var(--ease-out-expo) var(--dur-follow) both;
+  }
+}
+
+/* Low-frequency charged switches (compression on press -> 5% spring settle on release)
+ * High-frequency word lookup (.w-tok, .v-chip) and SRS flashcard flips (#revealSrsBtn, [data-srs-grade])
+ * intentionally have ZERO charge/compression for instant response.
+ */
+@keyframes pmSwitchSnap {
+  0% { transform: scaleX(1.03) scaleY(0.94); }
+  100% { transform: scaleX(1) scaleY(1); }
+}
+
+body #btnModeConcise,
+body #btnModeFull,
+body #readerEdConcise,
+body #readerEdFull,
+body #sleepNoiseRow .sleep-qbtn,
+body #noiseGroup .mini-btn,
+body #sleepTimerRow .sleep-qbtn,
+body #applySliderTimer,
+body #applyEndOfArticle,
+body #clearSleepTimer,
+body .sleep-preset {
+  transition:
+    transform var(--dur-light) var(--ease-spring-5),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body #btnModeConcise:active,
+  body #btnModeFull:active,
+  body #readerEdConcise:active,
+  body #readerEdFull:active,
+  body #sleepNoiseRow .sleep-qbtn:active,
+  body #noiseGroup .mini-btn:active,
+  body #sleepTimerRow .sleep-qbtn:active,
+  body #applySliderTimer:active,
+  body #applyEndOfArticle:active,
+  body #clearSleepTimer:active,
+  body .sleep-preset:active,
+  body .pm-charging {
+    transform: scaleX(1.035) scaleY(0.935);
+    transition: transform 90ms ease-out;
+  }
+
+  body .pm-snap {
+    animation: pmSwitchSnap var(--dur-light) var(--ease-spring-5) both;
+  }
+}
+
+/* =========================================================
+ * 5. Accessible Reduced Motion Fallback
+ *    (No global animation-duration: 0.01ms; keep focus & color transitions)
+ * ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  body .pm-stagger-item,
+  body .pm-heavy-enter,
+  body #wordModal.open .modal-box,
+  body #sleepModal.open .modal-box,
+  body #feedbackModal.open .modal-box,
+  body .sleep-sheet:not(.hidden),
+  body .opacity-pop:not(.hidden),
+  body .pwa-banner:not(.hidden),
+  body .modal-backdrop.open,
+  body .pm-wave-icon.is-playing i,
+  body #sleepSheet.pm-track-switch #sleepVisualFocus,
+  body #sleepSheet.pm-track-switch #sleepTitle,
+  body #sleepSheet.pm-track-switch .pm-sleep-halo,
+  body #sleepSheet.pm-track-switch .pm-wave-icon,
+  body #sleepSheet.pm-track-switch #sleepOpticalBarHost .prism-opt-edge,
+  body #sleepSheet.pm-track-switch #sleepOpticalBarHost .fluted-edge,
+  body .pm-snap {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    translate: none;
+  }
+
+  body .toast {
+    transform: translate3d(-50%, 0, 0);
+    transition: opacity 150ms ease;
+  }
+
+  body input.opacity-range {
+    --pm-thumb-sx: 1 !important;
+    --pm-thumb-sy: 1 !important;
+  }
+
+  body .prism-opt-edge,
+  body .fluted-edge {
+    --edge-skew: -7deg !important;
+    transform: translateX(-50%) skewX(-7deg);
+  }
+
+  body #btnModeConcise:active,
+  body #btnModeFull:active,
+  body #readerEdConcise:active,
+  body #readerEdFull:active,
+  body #sleepNoiseRow .sleep-qbtn:active,
+  body #noiseGroup .mini-btn:active,
+  body #sleepTimerRow .sleep-qbtn:active,
+  body #applySliderTimer:active,
+  body #applyEndOfArticle:active,
+  body #clearSleepTimer:active,
+  body .sleep-preset:active,
+  body .pm-charging {
+    transform: none;
+  }
+}

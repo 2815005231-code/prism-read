@@ -72,7 +72,7 @@
     var classes = ["prism-opt-bg", "prism-opt-flutes", "prism-opt-wave", "prism-opt-indet", "prism-opt-edge", "prism-opt-sweep"];
     classes.forEach(function (cls) {
       var d = document.createElement("div");
-      d.className = cls;
+      d.className = cls === "prism-opt-edge" ? "prism-opt-edge fluted-edge" : cls;
       d.setAttribute("aria-hidden", "true");
       el.appendChild(d);
     });
