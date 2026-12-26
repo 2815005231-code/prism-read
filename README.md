@@ -29,10 +29,14 @@
 
 ## 项目截图
 
-<!-- 后续将截图放入 docs/screenshots/ 目录后，取消下方注释即可展示 -->
-| 精选阅读流 | 语境查词与精读 | 睡前听书舱 |
-| :---: | :---: | :---: |
-| *（截图预留位：`docs/screenshots/feed.png`）* | *（截图预留位：`docs/screenshots/reader.png`）* | *（截图预留位：`docs/screenshots/audio.png`）* |
+### 精选阅读流
+![精选阅读流](docs/screenshots/feed.png)
+
+### 语境查词与精读
+![语境查词与精读](docs/screenshots/reader.png)
+
+### 睡前听书舱
+![睡前听书舱](docs/screenshots/audio.png)
 
 ---
 
