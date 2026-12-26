@@ -2563,8 +2563,8 @@
 
       <div class="sleep-noise-vol-row">
         <span class="sleep-noise-vol-label"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>音量</span></span>
-        <input type="range" id="sleepNoiseVolSlider" class="sleep-noise-range" min="0" max="100" step="1" value="45" aria-label="白噪音音量" />
-        <span class="sleep-noise-vol-val" id="sleepNoiseVolText">45%</span>
+        <input type="range" id="sleepNoiseVolSlider" class="sleep-noise-range" min="0" max="100" step="1" value="40" aria-label="白噪音音量" />
+        <span class="sleep-noise-vol-val" id="sleepNoiseVolText">40%</span>
       </div>
     </div>
   </div>
@@ -2628,8 +2628,8 @@
         </div>
         <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2);">
           <span>白噪音音量</span>
-          <input type="range" id="noiseVolSlider" min="0" max="100" step="1" value="45" style="flex:1;accent-color:var(--accent);" />
-          <span id="noiseVolText">45%</span>
+          <input type="range" id="noiseVolSlider" min="0" max="100" step="1" value="40" style="flex:1;accent-color:var(--accent);" />
+          <span id="noiseVolText">40%</span>
         </div>
       </div>
     </div>
@@ -2722,7 +2722,7 @@
         timerTotalMs: 0,
         timerTickId: null,
         noiseType: "off", // "off" | "rain" | "ocean"
-        noiseVol: 0.45,
+        noiseVol: 0.40,
         manifestSet: new Set(),
         htmlAudio: new Audio(),
         usingMp3: false,
@@ -2810,16 +2810,18 @@
       return edition === "concise" ? (article.concise || article.full || []) : (article.full || article.concise || []);
     }
 
-    // Ambient Noise Synthesizer (zero external files, iOS silent-switch bridge + peak-normalized pink/brown noise)
-    function getCurrentNoiseTargetGain() {
-      const base = Math.max(0, Math.min(1, Number(state.audio.noiseVol) || 0));
+    // Ambient Noise Synthesizer (zero external files, iOS silent-switch bridge + soft pink noise curves)
+    function getCurrentNoiseTargetGain(typeOverride) {
+      const vol = Math.max(0, Math.min(1, Number(state.audio.noiseVol) || 0));
+      const type = typeOverride || (activeNoiseSession && activeNoiseSession.type) || state.audio.noiseType;
+      const targetGain = Math.pow(vol, 1.5) * (type === "ocean" ? 0.14 : 0.16);
       if (state.audio.timerMode === "minutes" && state.audio.timerEndTs > 0) {
         const remMs = state.audio.timerEndTs - Date.now();
         if (remMs <= 30000) {
-          return Math.max(0, (Math.max(0, remMs) / 30000) * base);
+          return Math.max(0, (Math.max(0, remMs) / 30000) * targetGain);
         }
       }
-      return base;
+      return targetGain;
     }
 
     function ensureAmbientAudioReady(needPlayBridge) {
@@ -2871,40 +2873,26 @@
       return true;
     }
 
-    function getNormalizedNoiseBuffer(ctx, kind) {
-      const key = `${kind}_${ctx.sampleRate}`;
+    function getNormalizedNoiseBuffer(ctx) {
+      const key = `pink_${ctx.sampleRate}`;
       if (noiseBufferCache[key]) return noiseBufferCache[key];
       const sr = ctx.sampleRate;
       const len = sr * 4;
       const buf = ctx.createBuffer(1, len, sr);
       const out = buf.getChannelData(0);
 
-      if (kind === "ocean") {
-        // Integrated brown noise with DC removal
-        let last = 0;
-        let sum = 0;
-        for (let i = 0; i < len; i++) {
-          const white = Math.random() * 2 - 1;
-          last = (last + 0.02 * white) / 1.02;
-          out[i] = last;
-          sum += last;
-        }
-        const mean = sum / len;
-        for (let i = 0; i < len; i++) out[i] -= mean;
-      } else {
-        // Paul Kellet pink noise filter
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < len; i++) {
-          const white = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + white * 0.0555179;
-          b1 = 0.99332 * b1 + white * 0.0750759;
-          b2 = 0.96900 * b2 + white * 0.1538520;
-          b3 = 0.86650 * b3 + white * 0.3104856;
-          b4 = 0.55000 * b4 + white * 0.5329522;
-          b5 = -0.7616 * b5 - white * 0.0168980;
-          out[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
-          b6 = white * 0.115926;
-        }
+      // Paul Kellet pink noise filter (used for both rain and ocean to avoid thunderous brown sub-bass)
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        out[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+        b6 = white * 0.115926;
       }
 
       // 120ms boundary crossfade for seamless looping
@@ -2915,13 +2903,13 @@
         out[i] = out[i] * w + out[tailIdx] * (1 - w);
       }
 
-      // Peak normalize to 0.85
+      // Peak normalize to 0.5 for gentle background noise floor
       let maxAbs = 0;
       for (let i = 0; i < len; i++) {
         const a = Math.abs(out[i]);
         if (a > maxAbs) maxAbs = a;
       }
-      const scale = maxAbs > 0 ? 0.85 / maxAbs : 1;
+      const scale = maxAbs > 0 ? 0.5 / maxAbs : 1;
       for (let i = 0; i < len; i++) out[i] *= scale;
 
       noiseBufferCache[key] = buf;
@@ -2972,11 +2960,11 @@
 
         const now = audioCtx.currentTime;
         const src = audioCtx.createBufferSource();
-        src.buffer = getNormalizedNoiseBuffer(audioCtx, type);
+        src.buffer = getNormalizedNoiseBuffer(audioCtx);
         src.loop = true;
 
         const masterGain = audioCtx.createGain();
-        const target = Math.max(0.0001, getCurrentNoiseTargetGain());
+        const target = Math.max(0.0001, getCurrentNoiseTargetGain(type));
         masterGain.gain.setValueAtTime(0.0001, now);
         masterGain.gain.linearRampToValueAtTime(target, now + 0.35);
 
@@ -2984,50 +2972,64 @@
         let lfo = null;
 
         if (type === "ocean") {
+          // Soft distant ocean: pink noise, cut rumble <120Hz, gentle 0.09Hz (~11s) tidal LFO
+          const hp = audioCtx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(120, now);
+          hp.Q.value = 0.5;
+
           const lp = audioCtx.createBiquadFilter();
           lp.type = "lowpass";
           lp.frequency.setValueAtTime(380, now);
-          lp.Q.value = 0.65;
+          lp.Q.value = 0.6;
 
           const waveEnvGain = audioCtx.createGain();
-          waveEnvGain.gain.setValueAtTime(0.78, now);
+          waveEnvGain.gain.setValueAtTime(0.89, now); // 0.89 +/- 0.11 => 0.78 ~ 1.0
 
           lfo = audioCtx.createOscillator();
           lfo.type = "sine";
-          lfo.frequency.value = 0.11; // ~9s tidal breathing cycle
+          lfo.frequency.value = 0.09; // ~11s gentle tide cycle
 
           const lfoFreqGain = audioCtx.createGain();
-          lfoFreqGain.gain.value = 190;
+          lfoFreqGain.gain.value = 120; // 380 +/- 120 => 260Hz ~ 500Hz
 
           const lfoAmpGain = audioCtx.createGain();
-          lfoAmpGain.gain.value = 0.22;
+          lfoAmpGain.gain.value = 0.11;
 
           lfo.connect(lfoFreqGain);
           lfoFreqGain.connect(lp.frequency);
           lfo.connect(lfoAmpGain);
           lfoAmpGain.connect(waveEnvGain.gain);
 
-          src.connect(lp);
+          src.connect(hp);
+          hp.connect(lp);
           lp.connect(waveEnvGain);
           waveEnvGain.connect(masterGain);
 
           lfo.start(now);
-          nodes.push(lp, waveEnvGain, lfo, lfoFreqGain, lfoAmpGain);
+          nodes.push(hp, lp, waveEnvGain, lfo, lfoFreqGain, lfoAmpGain);
         } else {
-          // Soft rain: normalized pink noise with gentle bandpass/lowpass shaping
+          // Window rain: pink noise through 3-stage cascaded filters (smooth 24dB/oct top roll-off)
           const hp = audioCtx.createBiquadFilter();
           hp.type = "highpass";
-          hp.frequency.value = 140;
+          hp.frequency.value = 220;
+          hp.Q.value = 0.5;
 
-          const lp = audioCtx.createBiquadFilter();
-          lp.type = "lowpass";
-          lp.frequency.value = 1100;
-          lp.Q.value = 0.7;
+          const lp1 = audioCtx.createBiquadFilter();
+          lp1.type = "lowpass";
+          lp1.frequency.value = 820;
+          lp1.Q.value = 0.5;
+
+          const lp2 = audioCtx.createBiquadFilter();
+          lp2.type = "lowpass";
+          lp2.frequency.value = 1300;
+          lp2.Q.value = 0.5;
 
           src.connect(hp);
-          hp.connect(lp);
-          lp.connect(masterGain);
-          nodes.push(hp, lp);
+          hp.connect(lp1);
+          lp1.connect(lp2);
+          lp2.connect(masterGain);
+          nodes.push(hp, lp1, lp2);
         }
 
         const useBridge = noiseRouteMode === "bridge" && noiseMediaDest;
@@ -3040,6 +3042,7 @@
         src.start(now);
         activeNoiseSession = {
           id: ++noiseSeq,
+          type,
           src,
           lfo,
           nodes,
@@ -3372,7 +3375,7 @@
           return;
         }
         if (remMs <= 30000 && activeNoiseSession && activeNoiseSession.masterGain && audioCtx) {
-          const faded = Math.max(0.0001, (remMs / 30000) * state.audio.noiseVol);
+          const faded = Math.max(0.0001, getCurrentNoiseTargetGain(activeNoiseSession.type));
           activeNoiseSession.masterGain.gain.setTargetAtTime(faded, audioCtx.currentTime, 0.15);
         }
         if (remMs <= 30000 && state.audio.usingMp3) {
@@ -5502,7 +5505,7 @@
         window.PrismOpticalLoader.ensureGrainDefs();
       }
       bindEvents();
-      setAmbientNoiseVolume(Math.round((state.audio.noiseVol || 0.45) * 100));
+      setAmbientNoiseVolume(Math.round((state.audio.noiseVol || 0.40) * 100));
       initParseQueue();
       initSleepOpticalBar();
       renderFeed();
