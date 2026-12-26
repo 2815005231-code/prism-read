@@ -9,3 +9,13 @@ __pycache__/
 node_modules/
 audio_tmp/
 .DS_Store
+*.key
+*.pem
+*.log
+*.local
+.venv/
+venv/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
