@@ -39,17 +39,17 @@
   }
 
   /* ---------------------------------------------------------
-   * 1a. 16% Optical Glass Opacity Slider — 0ms drag & velocity stretch
+   * 1a. Range Sliders — 0ms drag & velocity micro-deformation
+   *     (16% Opacity Slider + Nocturne Ambient Noise Volume Slider)
    * --------------------------------------------------------- */
-  function syncOpacitySlider() {
-    var range = document.getElementById("prismOpacityRange");
+  function syncRangeProgress(range, fallbackMax, fallbackVal) {
     if (!range) return;
     var min = Number(range.min);
     var max = Number(range.max);
     var val = Number(range.value);
     if (!Number.isFinite(min)) min = 0;
-    if (!Number.isFinite(max) || max <= min) max = 80;
-    if (!Number.isFinite(val)) val = 16;
+    if (!Number.isFinite(max) || max <= min) max = fallbackMax;
+    if (!Number.isFinite(val)) val = fallbackVal;
     var pct = clamp(((val - min) / (max - min)) * 100, 0, 100);
     range.style.setProperty("--attr-min", String(min));
     range.style.setProperty("--attr-max", String(max));
@@ -57,8 +57,15 @@
     range.style.setProperty("--slider-progress", pct.toFixed(2) + "%");
   }
 
-  function bindOpacitySlider() {
-    var range = document.getElementById("prismOpacityRange");
+  function syncOpacitySlider() {
+    syncRangeProgress(document.getElementById("prismOpacityRange"), 80, 16);
+  }
+
+  function syncNoiseSlider() {
+    syncRangeProgress(document.getElementById("sleepNoiseVolSlider"), 100, 45);
+  }
+
+  function bindVelocityRange(range, onSync) {
     if (!range || range.dataset.pmBound === "1") return;
     range.dataset.pmBound = "1";
 
@@ -96,7 +103,7 @@
 
     range.addEventListener("pointermove", function (ev) {
       if (!dragging) return;
-      syncOpacitySlider();
+      onSync();
       if (prefersReducedMotion()) return;
       var now = performance.now();
       var dt = Math.max(8, now - lastT);
@@ -123,17 +130,24 @@
       if (!dragging) return;
       dragging = false;
       range.classList.remove("pm-dragging");
-      syncOpacitySlider();
+      onSync();
       resetThumbShape(true);
     }
 
     range.addEventListener("pointerup", finishDrag, { passive: true });
     range.addEventListener("pointercancel", finishDrag, { passive: true });
-    range.addEventListener("input", syncOpacitySlider);
-    range.addEventListener("change", syncOpacitySlider);
+    range.addEventListener("input", onSync);
+    range.addEventListener("change", onSync);
+    onSync();
+  }
+
+  function bindOpacitySlider() {
+    var range = document.getElementById("prismOpacityRange");
+    bindVelocityRange(range, syncOpacitySlider);
 
     var pop = document.getElementById("prismOpacityPop");
-    if (pop) {
+    if (pop && pop.dataset.pmPresetBound !== "1") {
+      pop.dataset.pmPresetBound = "1";
       pop.addEventListener("click", function (ev) {
         if (ev.target && ev.target.closest && ev.target.closest(".opacity-preset-btn")) {
           requestAnimationFrame(syncOpacitySlider);
@@ -141,7 +155,8 @@
       });
     }
 
-    syncOpacitySlider();
+    var noiseRange = document.getElementById("sleepNoiseVolSlider");
+    bindVelocityRange(noiseRange, syncNoiseSlider);
   }
 
   /* ---------------------------------------------------------
@@ -494,6 +509,7 @@
   global.PrismMotion = {
     mount: mount,
     syncOpacitySlider: syncOpacitySlider,
+    syncNoiseSlider: syncNoiseSlider,
     bindOpticalScrubBar: bindOpticalScrubBar,
     staggerList: staggerList,
     onVocabOpen: onVocabOpen,

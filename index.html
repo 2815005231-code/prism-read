@@ -1019,67 +1019,118 @@
       .book-card-info .card-title-en { font-size: 17px; }
     }
 
-    /* Phase 4: Bedtime Fullscreen Anti-Mistouch Sleep Sheet */
+    /* Phase 4: Bedtime Fullscreen Anti-Mistouch Sleep Sheet — Silver Gelatin Nocturne */
     .dock-info { cursor: pointer; }
     .sleep-sheet {
       position: fixed;
       inset: 0;
       z-index: 85;
-      background: radial-gradient(circle at 50% 24%, #151926 0%, #0c0e14 68%);
-      color: #e2e8f0;
+      background-color: #0d0e11;
+      background-image:
+        radial-gradient(circle at 50% 24%, rgba(244, 243, 238, 0.08) 0%, transparent 56%),
+        linear-gradient(180deg, rgba(14, 15, 18, 0.80), rgba(12, 13, 16, 0.94)),
+        url("./prism-hero-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #f4f3ee;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 14px;
       padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
       overflow-y: auto;
       animation: sleepSheetIn .26s cubic-bezier(.22, 1, .36, 1);
     }
+    @media (max-width: 768px) {
+      .sleep-sheet {
+        background-image:
+          radial-gradient(circle at 50% 24%, rgba(244, 243, 238, 0.08) 0%, transparent 56%),
+          linear-gradient(180deg, rgba(14, 15, 18, 0.80), rgba(12, 13, 16, 0.94)),
+          url("./prism-hero-mobile.jpg");
+        padding: max(16px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+      }
+    }
     @keyframes sleepSheetIn {
       from { opacity: 0; transform: translateY(28px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+    .sleep-svg-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sleep-svg-icon-sm {
+      width: 13px;
+      height: 13px;
+    }
+    .sleep-svg-icon-lg {
+      width: 30px;
+      height: 30px;
+    }
+    .sleep-svg-icon-play {
+      width: 24px;
+      height: 24px;
     }
     .sleep-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      max-width: 640px;
+      max-width: 560px;
       width: 100%;
       margin: 0 auto;
     }
     .sleep-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sleep-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(244, 243, 238, 0.07);
+      color: #e6e4dd;
+      border: 1px solid rgba(244, 243, 238, 0.14);
+      font-variant-numeric: tabular-nums;
     }
     .sleep-close-btn {
-      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(244, 243, 238, 0.07);
+      color: #e6e4dd;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid rgba(244, 243, 238, 0.14);
+    }
+    .sleep-lock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .sleep-center {
       max-width: 560px;
       width: 100%;
-      margin: 12px auto;
+      margin: 4px auto;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 18px;
+      gap: 14px;
     }
     .sleep-stage {
       position: relative;
-      width: 196px;
-      height: 196px;
+      width: 188px;
+      height: 188px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1093,110 +1144,203 @@
       pointer-events: none;
     }
     .sleep-breath {
-      width: 128px;
-      height: 128px;
+      width: 122px;
+      height: 122px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, rgba(59, 130, 246, 0.08) 65%, transparent 100%);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: radial-gradient(circle, rgba(244, 243, 238, 0.15) 0%, rgba(198, 194, 184, 0.05) 64%, transparent 100%);
+      border: 1px solid rgba(244, 243, 238, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      color: #cbd5e1;
-      box-shadow: 0 0 36px rgba(99, 102, 241, 0.16);
+      color: #f4f3ee;
+      box-shadow: 0 0 36px rgba(244, 243, 238, 0.10);
     }
     .sleep-breath.is-playing {
       animation: sleepBreath 4.2s ease-in-out infinite;
     }
     @keyframes sleepBreath {
-      0%, 100% { transform: scale(0.95); opacity: 0.78; box-shadow: 0 0 28px rgba(99, 102, 241, 0.14); }
-      50% { transform: scale(1.06); opacity: 1; box-shadow: 0 0 48px rgba(99, 102, 241, 0.34); }
+      0%, 100% { transform: scale(0.95); opacity: 0.78; box-shadow: 0 0 24px rgba(244, 243, 238, 0.08); }
+      50% { transform: scale(1.06); opacity: 1; box-shadow: 0 0 44px rgba(244, 243, 238, 0.22); }
     }
     .sleep-title {
       font-family: var(--font-serif);
       font-size: 19px;
       font-weight: 700;
-      color: #f1f5f9;
+      color: #f4f3ee;
       margin: 0;
       line-height: 1.35;
     }
     .sleep-sub {
       font-size: 12.5px;
-      color: #64748b;
-      margin: -10px 0 0;
+      color: #c6c2b8;
+      margin: -8px 0 0;
+      font-variant-numeric: tabular-nums;
     }
     .sleep-preview {
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.65;
-      color: #94a3b8;
+      color: rgba(244, 243, 238, 0.68);
       max-width: 460px;
-      min-height: 48px;
+      min-height: 46px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
       margin: 0;
     }
+    /* Unified Dark Optical Glass Cockpit */
+    .sleep-cockpit {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 18px 18px 16px;
+      background: rgba(20, 21, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border-radius: 22px;
+      box-shadow: inset 0 1px 0 rgba(244, 243, 238, 0.10), 0 22px 48px -18px rgba(0, 0, 0, 0.68);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sleep-cockpit .sleep-optical-host {
+      width: 100%;
+      max-width: none;
+      margin-top: 0;
+    }
     .sleep-controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 28px;
-      margin: 6px 0;
+      gap: 26px;
+      margin: 2px 0;
     }
     .sleep-skip-btn {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
-      font-size: 19px;
+      background: rgba(244, 243, 238, 0.08);
+      color: #f4f3ee;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(244, 243, 238, 0.15);
     }
     .sleep-play-btn {
-      width: 72px;
-      height: 72px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      background: #3b82f6;
-      color: #ffffff;
-      font-size: 26px;
+      background: #f4f3ee;
+      color: #141518;
+      border: 1px solid rgba(255, 255, 255, 0.85);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.38);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
     .sleep-quickbar {
-      max-width: 600px;
       width: 100%;
-      margin: 0 auto;
       display: flex;
       flex-direction: column;
+      gap: 8px;
+    }
+    .sleep-seg-line {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      align-items: center;
       gap: 10px;
+    }
+    .sleep-seg-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #c6c2b8;
+      text-align: left;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
     .sleep-qrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: rgba(244, 243, 238, 0.05);
+      border: 1px solid rgba(244, 243, 238, 0.10);
     }
     .sleep-qbtn {
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #94a3b8;
-      font-size: 13px;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: transparent;
+      color: #c6c2b8;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
     }
     .sleep-qbtn.active {
-      background: rgba(59, 130, 246, 0.24);
-      color: #bfdbfe;
-      border-color: rgba(96, 165, 250, 0.55);
+      background: rgba(244, 243, 238, 0.18);
+      color: #f4f3ee;
+      border-color: rgba(244, 243, 238, 0.46);
+    }
+    .sleep-noise-vol-row {
+      display: grid;
+      grid-template-columns: auto 1fr 40px;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(244, 243, 238, 0.09);
+      font-size: 12px;
+      color: #c6c2b8;
+    }
+    .sleep-noise-vol-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .sleep-noise-vol-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: #f4f3ee;
+    }
+    .sleep-sheet.is-locked .sleep-noise-vol-row {
+      opacity: 0.32;
+      pointer-events: none;
+    }
+    .sleep-unlock-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 768px) {
+      .sleep-stage {
+        width: 164px;
+        height: 164px;
+      }
+      .sleep-breath {
+        width: 108px;
+        height: 108px;
+      }
+      .sleep-cockpit {
+        padding: 14px 14px 13px;
+        border-radius: 20px;
+        gap: 12px;
+      }
+      .sleep-seg-line {
+        grid-template-columns: 46px 1fr;
+        gap: 8px;
+      }
+      .sleep-qbtn {
+        font-size: 12px;
+        padding: 6px 5px;
+      }
     }
 
     /* === Museum-Grade Frameless Optical Glass Gallery Edition === */
@@ -2353,62 +2497,79 @@
     </div>
   </div>
 
-  <!-- BEDTIME FULLSCREEN SLEEP PLAYER SHEET -->
+  <!-- BEDTIME FULLSCREEN SLEEP PLAYER SHEET (SILVER GELATIN NOCTURNE) -->
   <div id="sleepSheet" class="sleep-sheet hidden" role="dialog" aria-modal="true" aria-label="睡前全屏听书舱">
     <div class="sleep-head">
       <div class="sleep-badges">
-        <span class="sleep-badge" id="sleepEditionBadge">📖 原版</span>
-        <span class="sleep-badge" id="sleepQualityBadge">🔊 系统语音</span>
+        <span class="sleep-badge" id="sleepEditionBadge"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>原版</span></span>
+        <span class="sleep-badge" id="sleepQualityBadge"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>系统语音</span></span>
         <span class="sleep-badge hidden" id="sleepTimerBadge"></span>
       </div>
       <div class="sleep-head-actions">
-        <button class="sleep-lock-btn" id="sleepLockBtn" title="防误触锁屏" aria-label="切换防误触锁屏">🔓 锁屏</button>
-        <button class="sleep-close-btn" id="closeSleepSheetBtn">✕ 收起</button>
+        <button class="sleep-lock-btn" id="sleepLockBtn" title="防误触锁屏" aria-label="切换防误触锁屏"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg><span>锁屏</span></button>
+        <button class="sleep-close-btn" id="closeSleepSheetBtn"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>收起</span></button>
       </div>
     </div>
 
     <div class="sleep-center">
       <div class="sleep-stage" id="sleepStage">
         <svg class="sleep-ring-svg" viewBox="0 0 196 196" aria-hidden="true">
-          <circle cx="98" cy="98" r="92" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"></circle>
-          <circle id="sleepTimerRing" cx="98" cy="98" r="92" fill="none" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="578.05"></circle>
+          <circle cx="98" cy="98" r="92" fill="none" stroke="rgba(244,243,238,0.12)" stroke-width="2.5"></circle>
+          <circle id="sleepTimerRing" cx="98" cy="98" r="92" fill="none" stroke="#f4f3ee" stroke-width="3" stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="578.05"></circle>
         </svg>
         <div id="sleepVisualFocus"></div>
       </div>
 
-      <h3 class="sleep-title" id="sleepTitle">待机中 · 点击播放开启睡前听读</h3>
+      <h3 class="sleep-title" id="sleepTitle">NOCTURNE · READY</h3>
       <p class="sleep-sub" id="sleepSub">段落 0/0</p>
       <p class="sleep-preview" id="sleepPreview">选择任意文章或开源书籍，在柔和暗夜微光中伴读入眠。</p>
+    </div>
 
+    <div class="sleep-cockpit">
       <div id="sleepOpticalBarHost" class="sleep-optical-host"></div>
 
       <div class="sleep-controls">
-        <button class="sleep-skip-btn" id="sleepPrev" title="上一段" aria-label="上一段">⏮</button>
-        <button class="sleep-play-btn" id="sleepPlayPause" title="播放或暂停" aria-label="播放或暂停">▶</button>
-        <button class="sleep-skip-btn" id="sleepNext" title="下一段" aria-label="下一段">⏭</button>
+        <button class="sleep-skip-btn" id="sleepPrev" title="上一段" aria-label="上一段"><svg class="sleep-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+        <button class="sleep-play-btn" id="sleepPlayPause" title="播放或暂停" aria-label="播放或暂停"><svg class="sleep-svg-icon sleep-svg-icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg></button>
+        <button class="sleep-skip-btn" id="sleepNext" title="下一段" aria-label="下一段"><svg class="sleep-svg-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
       </div>
-    </div>
 
-    <div class="sleep-quickbar">
-      <div class="sleep-qrow" id="sleepLangRow">
-        <button class="sleep-qbtn" data-slang="en">英语</button>
-        <button class="sleep-qbtn" data-slang="zh">中文</button>
-        <button class="sleep-qbtn" data-slang="bi">双语</button>
+      <div class="sleep-quickbar">
+        <div class="sleep-seg-line">
+          <span class="sleep-seg-label">播报</span>
+          <div class="sleep-qrow" id="sleepLangRow">
+            <button class="sleep-qbtn" data-slang="en">英语</button>
+            <button class="sleep-qbtn" data-slang="zh">中文</button>
+            <button class="sleep-qbtn" data-slang="bi">双语</button>
+          </div>
+        </div>
+        <div class="sleep-seg-line">
+          <span class="sleep-seg-label">白噪音</span>
+          <div class="sleep-qrow" id="sleepNoiseRow">
+            <button class="sleep-qbtn" data-snoise="rain"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/><line x1="8" y1="16" x2="8" y2="20"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="16" y1="16" x2="16" y2="20"/></svg><span>雨声</span></button>
+            <button class="sleep-qbtn" data-snoise="ocean"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2.5-3 5.5-3 8 0s5.5 3 8 0 4-3 4-3"/><path d="M2 17c2.5-3 5.5-3 8 0s5.5 3 8 0 4-3 4-3"/></svg><span>海浪</span></button>
+            <button class="sleep-qbtn" data-snoise="off"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>关闭</span></button>
+          </div>
+        </div>
+        <div class="sleep-seg-line">
+          <span class="sleep-seg-label">定时</span>
+          <div class="sleep-qrow" id="sleepTimerRow">
+            <button class="sleep-qbtn" data-stimer="15">15分</button>
+            <button class="sleep-qbtn" data-stimer="30">30分</button>
+            <button class="sleep-qbtn" data-stimer="end">播完本篇停</button>
+          </div>
+        </div>
       </div>
-      <div class="sleep-qrow" id="sleepNoiseRow">
-        <button class="sleep-qbtn" data-snoise="rain">🌧️ 雨声</button>
-        <button class="sleep-qbtn" data-snoise="ocean">🌊 海浪</button>
-        <button class="sleep-qbtn" data-snoise="off">白噪音关</button>
-      </div>
-      <div class="sleep-qrow" id="sleepTimerRow">
-        <button class="sleep-qbtn" data-stimer="15">15分</button>
-        <button class="sleep-qbtn" data-stimer="30">30分</button>
-        <button class="sleep-qbtn" data-stimer="end">播完本篇停</button>
+
+      <div class="sleep-noise-vol-row">
+        <span class="sleep-noise-vol-label"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>音量</span></span>
+        <input type="range" id="sleepNoiseVolSlider" class="sleep-noise-range" min="0" max="100" step="1" value="45" aria-label="白噪音音量" />
+        <span class="sleep-noise-vol-val" id="sleepNoiseVolText">45%</span>
       </div>
     </div>
   </div>
   <div id="sleepUnlockOverlay" class="sleep-unlock-overlay hidden">
-    <button type="button" class="sleep-unlock-btn" id="sleepUnlockHoldBtn">🔒 已防误触锁屏 · 长按解锁</button>
+    <button type="button" class="sleep-unlock-btn" id="sleepUnlockHoldBtn"><svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>已防误触锁屏 · 长按解锁</span></button>
   </div>
 
   <!-- WORD LOOKUP MODAL -->
@@ -2467,8 +2628,8 @@
         </div>
         <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2);">
           <span>白噪音音量</span>
-          <input type="range" id="noiseVolSlider" min="2" max="45" value="16" style="flex:1;accent-color:var(--accent);" />
-          <span id="noiseVolText">16%</span>
+          <input type="range" id="noiseVolSlider" min="0" max="100" step="1" value="45" style="flex:1;accent-color:var(--accent);" />
+          <span id="noiseVolText">45%</span>
         </div>
       </div>
     </div>
@@ -2561,7 +2722,7 @@
         timerTotalMs: 0,
         timerTickId: null,
         noiseType: "off", // "off" | "rain" | "ocean"
-        noiseVol: 0.16,
+        noiseVol: 0.45,
         manifestSet: new Set(),
         htmlAudio: new Audio(),
         usingMp3: false,
@@ -2575,10 +2736,28 @@
       readerEnrich: {},
     };
 
-    // Web Audio API purely local ambient sleep sound generator
+    // Web Audio API purely local ambient sleep sound generator (Silver Gelatin Nocturne)
     let audioCtx = null;
-    let noiseNode = null;
-    let noiseGain = null;
+    let noiseMediaDest = null;
+    let noiseBridgeAudio = null;
+    let noiseRouteMode = "direct";
+    let activeNoiseSession = null;
+    let noiseSeq = 0;
+    const noiseBufferCache = {};
+
+    const SLEEP_ICONS = {
+      book: `<svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+      bolt: `<svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      mic: `<svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>`,
+      speaker: `<svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+      moon: `<svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+      moonLg: `<svg class="sleep-svg-icon sleep-svg-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+      headphonesLg: `<svg class="sleep-svg-icon sleep-svg-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+      lock: `<svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      unlock: `<svg class="sleep-svg-icon sleep-svg-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`,
+      play: `<svg class="sleep-svg-icon sleep-svg-icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4"/></svg>`,
+      pause: `<svg class="sleep-svg-icon sleep-svg-icon-play" viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="5" x2="8" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/></svg>`,
+    };
 
     function safeLSGet(key, fallback) {
       try {
@@ -2631,26 +2810,91 @@
       return edition === "concise" ? (article.concise || article.full || []) : (article.full || article.concise || []);
     }
 
-    // Ambient Noise Synthesizer (zero external files)
-    function startAmbientNoise(type) {
-      stopAmbientNoise();
-      if (type === "off") {
-        state.audio.noiseType = "off";
-        updateDockBadges();
-        return;
+    // Ambient Noise Synthesizer (zero external files, iOS silent-switch bridge + peak-normalized pink/brown noise)
+    function getCurrentNoiseTargetGain() {
+      const base = Math.max(0, Math.min(1, Number(state.audio.noiseVol) || 0));
+      if (state.audio.timerMode === "minutes" && state.audio.timerEndTs > 0) {
+        const remMs = state.audio.timerEndTs - Date.now();
+        if (remMs <= 30000) {
+          return Math.max(0, (Math.max(0, remMs) / 30000) * base);
+        }
       }
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume();
+      return base;
+    }
 
-        const bufferSize = audioCtx.sampleRate * 3;
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const out = buffer.getChannelData(0);
-        // Pink-ish soothing noise filter
+    function ensureAmbientAudioReady(needPlayBridge) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return false;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") {
+        try { audioCtx.resume(); } catch (e) {}
+      }
+      if (!noiseMediaDest && typeof audioCtx.createMediaStreamDestination === "function") {
+        try {
+          noiseMediaDest = audioCtx.createMediaStreamDestination();
+          noiseBridgeAudio = document.createElement("audio");
+          noiseBridgeAudio.playsInline = true;
+          noiseBridgeAudio.setAttribute("playsinline", "");
+          noiseBridgeAudio.setAttribute("webkit-playsinline", "");
+          noiseBridgeAudio.preload = "none";
+          noiseBridgeAudio.muted = false;
+          noiseBridgeAudio.volume = 1.0;
+          noiseBridgeAudio.srcObject = noiseMediaDest.stream;
+          noiseRouteMode = "bridge";
+        } catch (e) {
+          noiseMediaDest = null;
+          noiseBridgeAudio = null;
+          noiseRouteMode = "direct";
+        }
+      }
+      if (needPlayBridge && noiseRouteMode === "bridge" && noiseBridgeAudio) {
+        try {
+          const p = noiseBridgeAudio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              noiseRouteMode = "direct";
+              if (activeNoiseSession && activeNoiseSession.masterGain && activeNoiseSession.connectedToBridge && audioCtx) {
+                try {
+                  activeNoiseSession.masterGain.disconnect(noiseMediaDest);
+                } catch (err) {}
+                try {
+                  activeNoiseSession.masterGain.connect(audioCtx.destination);
+                  activeNoiseSession.connectedToBridge = false;
+                } catch (err) {}
+              }
+            });
+          }
+        } catch (e) {
+          noiseRouteMode = "direct";
+        }
+      }
+      return true;
+    }
+
+    function getNormalizedNoiseBuffer(ctx, kind) {
+      const key = `${kind}_${ctx.sampleRate}`;
+      if (noiseBufferCache[key]) return noiseBufferCache[key];
+      const sr = ctx.sampleRate;
+      const len = sr * 4;
+      const buf = ctx.createBuffer(1, len, sr);
+      const out = buf.getChannelData(0);
+
+      if (kind === "ocean") {
+        // Integrated brown noise with DC removal
+        let last = 0;
+        let sum = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          last = (last + 0.02 * white) / 1.02;
+          out[i] = last;
+          sum += last;
+        }
+        const mean = sum / len;
+        for (let i = 0; i < len; i++) out[i] -= mean;
+      } else {
+        // Paul Kellet pink noise filter
         let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < bufferSize; i++) {
+        for (let i = 0; i < len; i++) {
           const white = Math.random() * 2 - 1;
           b0 = 0.99886 * b0 + white * 0.0555179;
           b1 = 0.99332 * b1 + white * 0.0750759;
@@ -2658,25 +2902,151 @@
           b3 = 0.86650 * b3 + white * 0.3104856;
           b4 = 0.55000 * b4 + white * 0.5329522;
           b5 = -0.7616 * b5 - white * 0.0168980;
-          out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+          out[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
           b6 = white * 0.115926;
         }
+      }
+
+      // 120ms boundary crossfade for seamless looping
+      const fadeSamples = Math.min(Math.floor(sr * 0.12), Math.floor(len / 8));
+      for (let i = 0; i < fadeSamples; i++) {
+        const w = i / fadeSamples;
+        const tailIdx = len - fadeSamples + i;
+        out[i] = out[i] * w + out[tailIdx] * (1 - w);
+      }
+
+      // Peak normalize to 0.85
+      let maxAbs = 0;
+      for (let i = 0; i < len; i++) {
+        const a = Math.abs(out[i]);
+        if (a > maxAbs) maxAbs = a;
+      }
+      const scale = maxAbs > 0 ? 0.85 / maxAbs : 1;
+      for (let i = 0; i < len; i++) out[i] *= scale;
+
+      noiseBufferCache[key] = buf;
+      return buf;
+    }
+
+    function fadeOutNoiseSession(session, fadeSec = 0.25) {
+      if (!session || session.stopped) return;
+      session.stopped = true;
+      if (audioCtx && session.masterGain) {
+        const now = audioCtx.currentTime;
+        const cur = Math.max(0.0001, session.masterGain.gain.value);
+        try {
+          session.masterGain.gain.cancelScheduledValues(now);
+          session.masterGain.gain.setValueAtTime(cur, now);
+          session.masterGain.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+        } catch (e) {}
+      }
+      setTimeout(() => {
+        try { if (session.src) session.src.stop(); } catch (e) {}
+        try { if (session.lfo) session.lfo.stop(); } catch (e) {}
+        (session.nodes || []).forEach((n) => {
+          try { n.disconnect(); } catch (e) {}
+        });
+        if (!activeNoiseSession && noiseBridgeAudio) {
+          try { noiseBridgeAudio.pause(); } catch (e) {}
+        }
+      }, Math.round(fadeSec * 1000) + 50);
+    }
+
+    function startAmbientNoise(type) {
+      if (type === "off") {
+        stopAmbientNoise(0.25);
+        state.audio.noiseType = "off";
+        updateDockBadges();
+        return;
+      }
+      try {
+        if (!ensureAmbientAudioReady(true)) {
+          showToast("当前浏览器暂不支持助眠白噪音合成");
+          return;
+        }
+        if (activeNoiseSession) {
+          const prev = activeNoiseSession;
+          activeNoiseSession = null;
+          fadeOutNoiseSession(prev, 0.25);
+        }
+
+        const now = audioCtx.currentTime;
         const src = audioCtx.createBufferSource();
-        src.buffer = buffer;
+        src.buffer = getNormalizedNoiseBuffer(audioCtx, type);
         src.loop = true;
 
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.value = type === "ocean" ? 420 : 1250;
+        const masterGain = audioCtx.createGain();
+        const target = Math.max(0.0001, getCurrentNoiseTargetGain());
+        masterGain.gain.setValueAtTime(0.0001, now);
+        masterGain.gain.linearRampToValueAtTime(target, now + 0.35);
 
-        noiseGain = audioCtx.createGain();
-        noiseGain.gain.value = state.audio.noiseVol * 0.55;
+        const nodes = [src, masterGain];
+        let lfo = null;
 
-        src.connect(filter);
-        filter.connect(noiseGain);
-        noiseGain.connect(audioCtx.destination);
-        src.start();
-        noiseNode = src;
+        if (type === "ocean") {
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(380, now);
+          lp.Q.value = 0.65;
+
+          const waveEnvGain = audioCtx.createGain();
+          waveEnvGain.gain.setValueAtTime(0.78, now);
+
+          lfo = audioCtx.createOscillator();
+          lfo.type = "sine";
+          lfo.frequency.value = 0.11; // ~9s tidal breathing cycle
+
+          const lfoFreqGain = audioCtx.createGain();
+          lfoFreqGain.gain.value = 190;
+
+          const lfoAmpGain = audioCtx.createGain();
+          lfoAmpGain.gain.value = 0.22;
+
+          lfo.connect(lfoFreqGain);
+          lfoFreqGain.connect(lp.frequency);
+          lfo.connect(lfoAmpGain);
+          lfoAmpGain.connect(waveEnvGain.gain);
+
+          src.connect(lp);
+          lp.connect(waveEnvGain);
+          waveEnvGain.connect(masterGain);
+
+          lfo.start(now);
+          nodes.push(lp, waveEnvGain, lfo, lfoFreqGain, lfoAmpGain);
+        } else {
+          // Soft rain: normalized pink noise with gentle bandpass/lowpass shaping
+          const hp = audioCtx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.value = 140;
+
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 1100;
+          lp.Q.value = 0.7;
+
+          src.connect(hp);
+          hp.connect(lp);
+          lp.connect(masterGain);
+          nodes.push(hp, lp);
+        }
+
+        const useBridge = noiseRouteMode === "bridge" && noiseMediaDest;
+        if (useBridge) {
+          masterGain.connect(noiseMediaDest);
+        } else {
+          masterGain.connect(audioCtx.destination);
+        }
+
+        src.start(now);
+        activeNoiseSession = {
+          id: ++noiseSeq,
+          src,
+          lfo,
+          nodes,
+          masterGain,
+          connectedToBridge: !!useBridge,
+          stopped: false,
+        };
         state.audio.noiseType = type;
         updateDockBadges();
       } catch (e) {
@@ -2684,12 +3054,33 @@
       }
     }
 
-    function stopAmbientNoise() {
-      try {
-        if (noiseNode) { noiseNode.stop(); noiseNode.disconnect(); }
-      } catch (e) {}
-      noiseNode = null;
-      noiseGain = null;
+    function stopAmbientNoise(fadeSec = 0.25) {
+      if (!activeNoiseSession) return;
+      const prev = activeNoiseSession;
+      activeNoiseSession = null;
+      fadeOutNoiseSession(prev, fadeSec);
+    }
+
+    function setAmbientNoiseVolume(pct) {
+      const clamped = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+      state.audio.noiseVol = clamped / 100;
+      const modalSlider = document.getElementById("noiseVolSlider");
+      const modalText = document.getElementById("noiseVolText");
+      const sleepSlider = document.getElementById("sleepNoiseVolSlider");
+      const sleepText = document.getElementById("sleepNoiseVolText");
+      if (modalSlider) modalSlider.value = String(clamped);
+      if (modalText) modalText.textContent = `${clamped}%`;
+      if (sleepSlider) sleepSlider.value = String(clamped);
+      if (sleepText) sleepText.textContent = `${clamped}%`;
+      if (window.PrismMotion && window.PrismMotion.syncNoiseSlider) {
+        window.PrismMotion.syncNoiseSlider();
+      }
+      if (activeNoiseSession && activeNoiseSession.masterGain && audioCtx) {
+        const target = Math.max(0.0001, getCurrentNoiseTargetGain());
+        try {
+          activeNoiseSession.masterGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.03);
+        } catch (e) {}
+      }
     }
 
     // Speech Synthesis & Podcast MP3 Audio Engine
@@ -2834,7 +3225,7 @@
             }
             const subEl = document.getElementById("sleepSub");
             if (subEl) {
-              subEl.textContent = `🎙️ 播客真人音质 · ${formatAudioTime(audio.currentTime)} / ${formatAudioTime(audio.duration)}`;
+              subEl.textContent = `播客真人音质 · ${formatAudioTime(audio.currentTime)} / ${formatAudioTime(audio.duration)}`;
             }
             if (typeof syncSleepOpticalBar === "function") syncSleepOpticalBar();
           }
@@ -2980,8 +3371,9 @@
           stopPlayback("timer");
           return;
         }
-        if (remMs <= 30000 && noiseGain && audioCtx) {
-          noiseGain.gain.setTargetAtTime(Math.max(0.005, (remMs / 30000) * state.audio.noiseVol * 0.55), audioCtx.currentTime, 0.2);
+        if (remMs <= 30000 && activeNoiseSession && activeNoiseSession.masterGain && audioCtx) {
+          const faded = Math.max(0.0001, (remMs / 30000) * state.audio.noiseVol);
+          activeNoiseSession.masterGain.gain.setTargetAtTime(faded, audioCtx.currentTime, 0.15);
         }
         if (remMs <= 30000 && state.audio.usingMp3) {
           state.audio.htmlAudio.volume = Math.max(0.05, remMs / 30000);
@@ -3084,12 +3476,12 @@
         const sec = Math.ceil(remMs / 1000);
         const m = String(Math.floor(sec / 60)).padStart(2, "0");
         const s = String(sec % 60).padStart(2, "0");
-        tb.textContent = `🌙 ${m}:${s}`;
+        tb.innerHTML = `${SLEEP_ICONS.moon}<span>${m}:${s}</span>`;
         tb.classList.remove("hidden");
         const ratio = state.audio.timerTotalMs > 0 ? Math.max(0, Math.min(1, remMs / state.audio.timerTotalMs)) : 0;
         if (ring) ring.style.strokeDashoffset = String((circ * (1 - ratio)).toFixed(2));
       } else if (state.audio.timerMode === "end_of_article") {
-        tb.textContent = "🌙 播完停";
+        tb.innerHTML = `${SLEEP_ICONS.moon}<span>播完停</span>`;
         tb.classList.remove("hidden");
         if (ring) ring.style.strokeDashoffset = "0";
       } else {
@@ -3119,13 +3511,17 @@
       const prevEl = document.getElementById("sleepPreview");
       const playBtn = document.getElementById("sleepPlayPause");
 
-      edBadge.textContent = state.audio.edition === "concise" ? "⚡ 精简版" : "📖 原版";
-      qBadge.textContent = state.audio.usingMp3 ? "🎙️ 播客真人音" : "🔊 系统语音";
-      playBtn.textContent = state.audio.playing ? "⏸" : "▶";
+      edBadge.innerHTML = state.audio.edition === "concise"
+        ? `${SLEEP_ICONS.bolt}<span>精简版</span>`
+        : `${SLEEP_ICONS.book}<span>原版</span>`;
+      qBadge.innerHTML = state.audio.usingMp3
+        ? `${SLEEP_ICONS.mic}<span>播客真人音</span>`
+        : `${SLEEP_ICONS.speaker}<span>系统语音</span>`;
+      playBtn.innerHTML = state.audio.playing ? SLEEP_ICONS.pause : SLEEP_ICONS.play;
 
       if (!art) {
-        focusEl.innerHTML = `<div class="sleep-breath">🎧</div>`;
-        titleEl.textContent = "待机中 · 点击播放开启睡前听读";
+        focusEl.innerHTML = `<div class="sleep-breath">${SLEEP_ICONS.headphonesLg}</div>`;
+        titleEl.textContent = "NOCTURNE · READY";
         subEl.textContent = "段落 0/0";
         prevEl.textContent = "选择任意文章或开源书籍，在柔和暗夜微光中伴读入眠。";
       } else {
@@ -3135,11 +3531,11 @@
         if (art.sourceType === "book") {
           focusEl.innerHTML = renderBookCoverSvg(art, 110, 148);
         } else {
-          focusEl.innerHTML = `<div class="sleep-breath ${state.audio.playing ? "is-playing" : ""}">🌙</div>`;
+          focusEl.innerHTML = `<div class="sleep-breath ${state.audio.playing ? "is-playing" : ""}">${SLEEP_ICONS.moonLg}</div>`;
         }
         titleEl.textContent = art.cnTitle || art.title;
         if (state.audio.usingMp3 && state.audio.htmlAudio.duration > 0) {
-          subEl.textContent = `🎙️ 播客真人音质 · ${formatAudioTime(state.audio.htmlAudio.currentTime)} / ${formatAudioTime(state.audio.htmlAudio.duration)}`;
+          subEl.textContent = `播客真人音质 · ${formatAudioTime(state.audio.htmlAudio.currentTime)} / ${formatAudioTime(state.audio.htmlAudio.duration)}`;
         } else {
           subEl.textContent = `${state.audio.playing ? "正在朗读" : "已暂停"} · 段落 ${Math.min(curIdx + 1, paras.length)}/${paras.length}`;
         }
@@ -4264,21 +4660,22 @@
         sleepOpticalBar.update({
           progress: 0,
           indeterminate: false,
-          leftText: "待机中",
-          subText: "选择文章开启睡前听读",
+          leftText: "NOCTURNE · READY",
+          subText: "",
           rightText: "00:00 / 00:00",
         });
         return;
       }
       const paras = getParagraphsFor(art, state.audio.edition);
       const audio = state.audio.htmlAudio;
+      const trackTitle = art.cnTitle || art.title || "NOCTURNE";
       if (overrideRatio !== null) {
         const pct = Math.max(0, Math.min(100, overrideRatio * 100));
         if (state.audio.usingMp3 && audio.duration > 0) {
           sleepOpticalBar.update({
             progress: pct,
             indeterminate: false,
-            leftText: "拖动跳转播放位置",
+            leftText: trackTitle,
             subText: isLocked ? "防误触锁屏中" : "松手即刻跳转",
             rightText: `${formatAudioTime(overrideRatio * audio.duration)} / ${formatAudioTime(audio.duration)}`,
           });
@@ -4287,7 +4684,7 @@
           sleepOpticalBar.update({
             progress: pct,
             indeterminate: false,
-            leftText: "拖动跳转段落",
+            leftText: trackTitle,
             subText: isLocked ? "防误触锁屏中" : "松手即刻跳转",
             rightText: `段落 ${targetIdx}/${paras.length}`,
           });
@@ -4299,8 +4696,8 @@
         sleepOpticalBar.update({
           progress: 0,
           indeterminate: true,
-          leftText: "音频缓冲加载中…",
-          subText: state.audio.edition === "concise" ? "⚡ 精简版音频" : "📖 完整原版音频",
+          leftText: trackTitle,
+          subText: "音频缓冲中",
           rightText: "缓冲中",
         });
         return;
@@ -4311,8 +4708,8 @@
         sleepOpticalBar.update({
           progress: pct,
           indeterminate: false,
-          leftText: state.audio.playing ? "正在播放 · 拖动跳转" : "已暂停 · 拖动跳转",
-          subText: isLocked ? "🔒 防误触已锁定" : "🎙️ 播客真人音质",
+          leftText: trackTitle,
+          subText: isLocked ? "防误触已锁定" : "播客真人音质",
           rightText: `${formatAudioTime(audio.currentTime)} / ${formatAudioTime(audio.duration)}`,
         });
       } else {
@@ -4322,8 +4719,8 @@
         sleepOpticalBar.update({
           progress: pct,
           indeterminate: false,
-          leftText: state.audio.playing ? "正在朗读 · 拖动跳转段落" : "已暂停 · 拖动跳转段落",
-          subText: isLocked ? "🔒 防误触已锁定" : "🔊 系统语音",
+          leftText: trackTitle,
+          subText: isLocked ? "防误触已锁定" : "系统语音",
           rightText: `段落 ${Math.min(curIdx + 1, paras.length)}/${paras.length}`,
         });
       }
@@ -4387,7 +4784,11 @@
       const lockBtn = document.getElementById("sleepLockBtn");
       if (sheet) sheet.classList.toggle("is-locked", state.audio.sleepLocked);
       if (overlay) overlay.classList.toggle("hidden", !state.audio.sleepLocked);
-      if (lockBtn) lockBtn.textContent = state.audio.sleepLocked ? "🔒 已锁屏" : "🔓 锁屏";
+      if (lockBtn) {
+        lockBtn.innerHTML = state.audio.sleepLocked
+          ? `${SLEEP_ICONS.lock}<span>已锁屏</span>`
+          : `${SLEEP_ICONS.unlock}<span>锁屏</span>`;
+      }
       syncSleepOpticalBar();
     }
 
@@ -5002,11 +5403,14 @@
         startAmbientNoise(b.dataset.noise);
       });
       document.getElementById("noiseVolSlider").addEventListener("input", e => {
-        const v = Number(e.target.value) / 100;
-        state.audio.noiseVol = v;
-        document.getElementById("noiseVolText").textContent = `${e.target.value}%`;
-        if (noiseGain && audioCtx) noiseGain.gain.setTargetAtTime(v * 0.55, audioCtx.currentTime, 0.1);
+        setAmbientNoiseVolume(e.target.value);
       });
+      const sleepVolSlider = document.getElementById("sleepNoiseVolSlider");
+      if (sleepVolSlider) {
+        sleepVolSlider.addEventListener("input", e => {
+          setAmbientNoiseVolume(e.target.value);
+        });
+      }
 
       // Feedback Modal
       document.getElementById("openFeedbackBtn").addEventListener("click", () => {
@@ -5098,6 +5502,7 @@
         window.PrismOpticalLoader.ensureGrainDefs();
       }
       bindEvents();
+      setAmbientNoiseVolume(Math.round((state.audio.noiseVol || 0.45) * 100));
       initParseQueue();
       initSleepOpticalBar();
       renderFeed();

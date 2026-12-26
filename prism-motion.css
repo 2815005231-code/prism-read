@@ -118,6 +118,99 @@ body input.opacity-range.pm-settling::-moz-range-thumb {
   transition: transform 100ms var(--ease-out-expo) !important;
 }
 
+/* Silver Gelatin Nocturne Ambient Noise Volume Slider */
+body input.sleep-noise-range {
+  --slider-progress: 45%;
+  --pm-thumb-sx: 1;
+  --pm-thumb-sy: 1;
+  --pm-track-size: 4px;
+  --pm-thumb-size: 14px;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+body input.sleep-noise-range:focus-visible {
+  outline: 2px solid #f4f3ee;
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+body input.sleep-noise-range::-webkit-slider-runnable-track {
+  height: var(--pm-track-size);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #f4f3ee var(--slider-progress),
+    rgba(244, 243, 238, 0.14) var(--slider-progress)
+  );
+  transition: background 120ms var(--ease-out-expo);
+}
+
+body input.sleep-noise-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--pm-thumb-size);
+  height: var(--pm-thumb-size);
+  margin-top: calc((var(--pm-track-size) - var(--pm-thumb-size)) / 2);
+  border-radius: 999px;
+  border: 0;
+  background: #f4f3ee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transform: scaleX(var(--pm-thumb-sx, 1)) scaleY(var(--pm-thumb-sy, 1));
+  transition: transform 180ms var(--ease-out-expo), box-shadow 180ms ease;
+  will-change: transform;
+}
+
+body input.sleep-noise-range.pm-dragging::-webkit-slider-runnable-track,
+body input.sleep-noise-range.pm-dragging::-webkit-slider-thumb {
+  transition: none !important;
+}
+
+body input.sleep-noise-range.pm-settling::-webkit-slider-thumb {
+  transition: transform 100ms var(--ease-out-expo) !important;
+}
+
+body input.sleep-noise-range::-moz-range-track {
+  height: var(--pm-track-size);
+  border-radius: 999px;
+  background: rgba(244, 243, 238, 0.14);
+}
+
+body input.sleep-noise-range::-moz-range-progress {
+  height: var(--pm-track-size);
+  border-radius: 999px;
+  background: #f4f3ee;
+}
+
+body input.sleep-noise-range::-moz-range-thumb {
+  width: var(--pm-thumb-size);
+  height: var(--pm-thumb-size);
+  border-radius: 999px;
+  border: 0;
+  background: #f4f3ee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transform: scaleX(var(--pm-thumb-sx, 1)) scaleY(var(--pm-thumb-sy, 1));
+  transition: transform 180ms var(--ease-out-expo), box-shadow 180ms ease;
+  will-change: transform;
+}
+
+body input.sleep-noise-range.pm-dragging::-moz-range-thumb,
+body input.sleep-noise-range.pm-dragging::-moz-range-progress {
+  transition: none !important;
+}
+
+body input.sleep-noise-range.pm-settling::-moz-range-thumb {
+  transition: transform 100ms var(--ease-out-expo) !important;
+}
+
 /* Fluted glass progress bar refraction edge dynamic skew (-18deg ~ 4deg) */
 body .prism-opt-edge,
 body .fluted-edge {
@@ -497,7 +590,8 @@ body .sleep-preset {
     transition: opacity 150ms ease;
   }
 
-  body input.opacity-range {
+  body input.opacity-range,
+  body input.sleep-noise-range {
     --pm-thumb-sx: 1 !important;
     --pm-thumb-sy: 1 !important;
   }
